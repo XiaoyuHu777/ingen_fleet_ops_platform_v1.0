@@ -1,0 +1,70 @@
+{
+  "scenario": "healthy",
+  "passed": false,
+  "source_revision": "81a297f0d1fd0ee3f701b15e6465cc2fb315f115",
+  "rollout_id": "b48dfdc9-40c4-4d02-b2d9-79beba69c8bb",
+  "created_at": "2026-12-01T19:49:38.464015Z",
+  "harness": {
+    "fleet_robots": 20,
+    "registry_egress_netem_loss_percent": 10,
+    "environment": "Docker Desktop Linux arm64",
+    "docker_engine": "29.4.3",
+    "docker_vm_memory_bytes": 8321429504
+  },
+  "rollout": {
+    "breached_stage_percent": 100,
+    "last_durable_stage_results": [
+      5,
+      25
+    ],
+    "policy_max_latency_increase_fraction": 0.15,
+    "observed_latency_increase_fraction": 0.28685483215846075,
+    "breach_event": {
+      "id": 518,
+      "rollout_id": "b48dfdc9-40c4-4d02-b2d9-79beba69c8bb",
+      "event": "rollback_started",
+      "stage_percent": 100,
+      "robot_id": null,
+      "details": {
+        "health": {
+          "control": {
+            "robots": 20,
+            "samples": 50,
+            "error_rate": 0.0,
+            "detection_rate": 0.19999999999999993,
+            "p95_latency_ms": 95.11494995094836,
+            "smoke_failures": 0,
+            "missing_heartbeats": 0
+          },
+          "updated": {
+            "robots": 20,
+            "samples": 85,
+            "error_rate": 0.0,
+            "detection_rate": 0.19999999999999968,
+            "p95_latency_ms": 122.39913295488805,
+            "smoke_failures": 0,
+            "missing_heartbeats": 0
+          },
+          "waiting": [],
+          "violations": [
+            "p95 inference latency exceeded the control limit"
+          ],
+          "control_source": "pre_rollout"
+        },
+        "reason": "p95 inference latency exceeded the control limit",
+        "outcome": "rolled_back",
+        "breach_at": "2026-12-01T19:50:27.818515+00:00",
+        "breach_sample": null
+      },
+      "occurred_at": "2026-12-01T19:50:27.826307Z"
+    }
+  },
+  "registry_container": {
+    "Status": "exited",
+    "OOMKilled": true,
+    "ExitCode": 137,
+    "StartedAt": "2026-12-01T19:49:02.008230668Z",
+    "FinishedAt": "2026-12-01T19:50:29.518989542Z"
+  },
+  "observation": "Docker recorded an out-of-memory exit after the Controller started rollback. Peak VM memory was unavailable after the Registry exited."
+}

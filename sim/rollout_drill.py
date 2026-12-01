@@ -254,13 +254,20 @@ def observe(
     if args.scenario == "healthy":
         stages = [event["stage_percent"] for event in history["stages_started"]]
         completed = [event["stage_percent"] for event in history["stages_completed"]]
+        by_stage = history["candidate_assignments_by_stage"]
+        assigned = [
+            robot_id for stage_ids in by_stage.values() for robot_id in stage_ids
+        ]
         if (
             stages != [5, 25, 100]
             or completed != stages
             or history["candidate_assignment_counts"] != {"5": 1, "25": 5, "100": 20}
+            or {stage: len(ids) for stage, ids in by_stage.items()}
+            != {5: 1, 25: 4, 100: 15}
+            or len(assigned) != len(set(assigned))
             or history["terminal"]["event"] != "rollout_succeeded"
         ):
-            raise RuntimeError("Audit did not reconstruct all three healthy stages")
+            raise RuntimeError("Audit did not prove one assignment per healthy robot")
     else:
         rollback = verify_rollback(events, history, canary_id, candidate, baseline)
         agent_events = runtime.logs(robots[0].service)

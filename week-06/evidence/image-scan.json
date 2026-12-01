@@ -1,0 +1,109 @@
+{
+  "scanned_date": "2026-12-01",
+  "source_revision": "47927b599fd359674ac1bfb7d37000a2b1ee8157",
+  "scanner": "Docker Scout 1.20.4",
+  "platform": "linux/arm64",
+  "severity_filter": [
+    "critical",
+    "high"
+  ],
+  "counting_method": "SARIF findings counted by severity. An advisory can appear in more than one package. The unique CVE count deduplicates advisory identifiers per image.",
+  "images": [
+    {
+      "scenario": "healthy",
+      "service": "controller",
+      "tag": "ingen-w06-controller:47927b599fd359674ac1bfb7d37000a2b1ee8157",
+      "image_id": "sha256:92e8556a2a504574a41f873be86508ef9d5fd3a42d71ca9570808921530f7a97",
+      "status": "image_id_unavailable",
+      "note": "The subsequent rollback rebuild reused the commit tag. Its different local image ID has a separate scan below."
+    },
+    {
+      "scenario": "healthy",
+      "service": "registry",
+      "tag": "ingen-w06-registry:47927b599fd359674ac1bfb7d37000a2b1ee8157",
+      "image_id": "sha256:8633870de48da7a7d9205d3a7acbd4bdafc7da5f43379afb71634febbf131ea1",
+      "status": "image_id_unavailable",
+      "note": "The subsequent rollback rebuild reused the commit tag. Its different local image ID has a separate scan below."
+    },
+    {
+      "scenario": "healthy",
+      "service": "minio",
+      "tag": "ingen-w06-minio:47927b599fd359674ac1bfb7d37000a2b1ee8157",
+      "image_id": "sha256:57eb607a8f1211b496e181b5b0524bb8fdc5623732c514d1e4c16f7820653473",
+      "status": "image_id_unavailable",
+      "note": "The subsequent rollback rebuild reused the commit tag. Its different local image ID has a separate scan below."
+    },
+    {
+      "scenario": "healthy",
+      "service": "agent",
+      "tag": "ingen-week6-healthy-v2-agent:47927b599fd359674ac1bfb7d37000a2b1ee8157",
+      "image_id": "sha256:66414be6955f9a6ad9478b0d5358630da644581d5f233055344addcbc776fa6c",
+      "status": "scanned",
+      "findings": {
+        "critical": 8,
+        "high": 62
+      },
+      "unique_cve_count": 70
+    },
+    {
+      "scenario": "rollback",
+      "service": "controller",
+      "tag": "ingen-w06-controller:47927b599fd359674ac1bfb7d37000a2b1ee8157",
+      "image_id": "sha256:f14b64d99ef5ff2468de3901089a41e3cc561d9795083657b536483244119e1e",
+      "status": "scanned",
+      "findings": {
+        "critical": 8,
+        "high": 62
+      },
+      "unique_cve_count": 70
+    },
+    {
+      "scenario": "rollback",
+      "service": "registry",
+      "tag": "ingen-w06-registry:47927b599fd359674ac1bfb7d37000a2b1ee8157",
+      "image_id": "sha256:fc429249ef7bd4a89b45092fd5078c1b1b1da1e992cad7ba3d57ddfbacb8cf31",
+      "status": "scanned",
+      "findings": {
+        "critical": 8,
+        "high": 62
+      },
+      "unique_cve_count": 70
+    },
+    {
+      "scenario": "rollback",
+      "service": "minio",
+      "tag": "ingen-w06-minio:47927b599fd359674ac1bfb7d37000a2b1ee8157",
+      "image_id": "sha256:84fee56ab1baf250fa010545425646c08787a76cd190e6f4714045e19e64d3ca",
+      "status": "scanned",
+      "findings": {
+        "critical": 25,
+        "high": 127
+      },
+      "unique_cve_count": 144
+    },
+    {
+      "scenario": "rollback",
+      "service": "agent",
+      "tag": "ingen-week6-rollback-v2-agent:47927b599fd359674ac1bfb7d37000a2b1ee8157",
+      "image_id": "sha256:535779b9d86ceb45a396e4e2a0d6df99c5a35235f203e14dfcc1208b446ca625",
+      "status": "scanned",
+      "findings": {
+        "critical": 8,
+        "high": 62
+      },
+      "unique_cve_count": 70
+    },
+    {
+      "scenario": "both",
+      "service": "postgres",
+      "tag": "postgres:16.15-alpine3.23",
+      "image_id": "sha256:731499cca67dd6cbb34bbffbf489bda72aa31252b14bcc0eafdccbb92c4b2446",
+      "status": "scanned",
+      "findings": {
+        "critical": 5,
+        "high": 50
+      },
+      "unique_cve_count": 55
+    }
+  ]
+}
