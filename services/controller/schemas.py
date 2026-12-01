@@ -24,6 +24,7 @@ Seconds = Annotated[float, Field(ge=1, le=86400, allow_inf_nan=False)]
 Fraction = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
 ErrorLimit = Annotated[float, Field(ge=0, le=10, allow_inf_nan=False)]
 Samples = Annotated[int, Field(ge=2, le=60)]
+InFlightLimit = Annotated[int, Field(ge=1, le=20)]
 
 
 class Selector(StrictModel):
@@ -41,6 +42,7 @@ class PolicyOverrides(StrictModel):
     stage_timeout_seconds: Seconds | None = None
     heartbeat_max_age_seconds: Seconds | None = None
     min_samples_per_robot: Samples | None = None
+    max_in_flight: InFlightLimit | None = None
     max_latency_increase: Fraction | None = None
     max_error_rate_increase: ErrorLimit | None = None
     max_detection_rate_drop: Fraction | None = None
@@ -57,6 +59,7 @@ class RolloutPolicy(StrictModel):
     stage_timeout_seconds: Seconds
     heartbeat_max_age_seconds: Seconds
     min_samples_per_robot: Samples
+    max_in_flight: InFlightLimit = 2
     max_latency_increase: Fraction
     max_error_rate_increase: ErrorLimit
     max_detection_rate_drop: Fraction
