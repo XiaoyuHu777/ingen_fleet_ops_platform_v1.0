@@ -159,3 +159,119 @@ class ArtifactEvaluation(Base):
     occurred_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
+
+
+class Rollout(Base):
+    __tablename__ = "rollouts"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('pending', 'running', 'paused', 'succeeded', "
+            "'rolling_back', 'rolled_back', 'aborted')",
+            name="ck_rollouts_status",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    target_digest: Mapped[str] = mapped_column(
+        ForeignKey("artifacts.digest", ondelete="RESTRICT"), nullable=False
+    )
+    baseline_digest: Mapped[str] = mapped_column(
+        ForeignKey("artifacts.digest", ondelete="RESTRICT"), nullable=False
+    )
+    selector: Mapped[dict[str, Any]] = mapped_column(json_type, nullable=False)
+    policy: Mapped[dict[str, Any]] = mapped_column(json_type, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    stage_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    health: Mapped[dict[str, Any] | None] = mapped_column(json_type)
+    baseline_health: Mapped[dict[str, Any] | None] = mapped_column(json_type)
+    reason: Mapped[str | None] = mapped_column(String(1000))
+    idempotency_key: Mapped[str | None] = mapped_column(String(128), unique=True)
+    request_hash: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    deadline_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    paused_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    breach_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    rollback_completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
+    rollback_outcome: Mapped[str | None] = mapped_column(String(16))
+
+
+class RolloutStage(Base):
+    __tablename__ = "rollout_stages"
+
+    rollout_id: Mapped[UUID] = mapped_column(
+        ForeignKey("rollouts.id", ondelete="RESTRICT"), primary_key=True
+    )
+    index: Mapped[int] = mapped_column(Integer, primary_key=True)
+    percent: Mapped[int] = mapped_column(Integer, nullable=False)
+    target_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    bake_seconds: Mapped[float] = mapped_column(nullable=False)
+    bake_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    result: Mapped[str | None] = mapped_column(String(16))
+
+
+class RolloutMember(Base):
+    __tablename__ = "rollout_members"
+    __table_args__ = (
+        UniqueConstraint("rollout_id", "position", name="uq_rollout_member_position"),
+        Index("ix_rollout_members_robot_id", "robot_id"),
+    )
+
+    rollout_id: Mapped[UUID] = mapped_column(
+        ForeignKey("rollouts.id", ondelete="RESTRICT"), primary_key=True
+    )
+    robot_id: Mapped[UUID] = mapped_column(
+        ForeignKey("robots.id", ondelete="RESTRICT"), primary_key=True
+    )
+    position: Mapped[int] = mapped_column(Integer, nullable=False)
+    site: Mapped[str] = mapped_column(String(200), nullable=False)
+    platform: Mapped[str] = mapped_column(String(128), nullable=False)
+    assigned_stage: Mapped[int | None] = mapped_column(Integer)
+    assigned_digest: Mapped[str | None] = mapped_column(String(128))
+    assigned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    assigned_after_sequence: Mapped[int | None] = mapped_column(BigInteger)
+    assigned_smoke_count: Mapped[int | None] = mapped_column(BigInteger)
+    rollback_after_sequence: Mapped[int | None] = mapped_column(BigInteger)
+    rollback_requested_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
+
+
+class RolloutAudit(Base):
+    __tablename__ = "rollout_audit"
+    __table_args__ = (
+        Index(
+            "ix_rollout_audit_rollout_robot_sequence",
+            "rollout_id",
+            "robot_id",
+            "sequence",
+        ),
+        UniqueConstraint(
+            "rollout_id", "robot_id", "sequence", name="uq_rollout_audit_robot_sequence"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    rollout_id: Mapped[UUID] = mapped_column(
+        ForeignKey("rollouts.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    robot_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("robots.id", ondelete="RESTRICT")
+    )
+    sequence: Mapped[int | None] = mapped_column(BigInteger)
+    event: Mapped[str] = mapped_column(String(32), nullable=False)
+    stage_percent: Mapped[int | None] = mapped_column(Integer)
+    details: Mapped[dict[str, Any]] = mapped_column(json_type, nullable=False)
+    occurred_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )

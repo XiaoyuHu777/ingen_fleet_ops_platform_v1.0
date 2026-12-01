@@ -16,6 +16,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from services.registry.models import DesiredState, Enrollment, ReportedState, Robot
+from services.registry.rollout_store import active_member, add_observation, lock_changes
 from services.registry.schemas import (
     DesiredOut,
     DesiredUpdate,
@@ -301,6 +302,7 @@ def patch_robot(robot_id: UUID, payload: RobotPatch, db: DB) -> RobotOut:
     dependencies=[Depends(robot_auth)],
 )
 def heartbeat(robot_id: UUID, payload: Heartbeat, db: DB) -> RobotOut:
+    received_at = datetime.now(UTC)
     result = db.execute(
         update(ReportedState)
         .where(
@@ -313,11 +315,20 @@ def heartbeat(robot_id: UUID, payload: Heartbeat, db: DB) -> RobotOut:
             previous_digest=payload.previous_digest,
             agent_version=payload.agent_version,
             health_summary=payload.health_summary,
-            last_seen=datetime.now(UTC),
+            last_seen=received_at,
         )
     )
     if result.rowcount != 1:  # type: ignore[attr-defined]
         fail(409, "heartbeat_replay", "Heartbeat sequence must increase")
+    add_observation(
+        db,
+        robot_id,
+        payload.sequence,
+        received_at,
+        payload.current_digest,
+        payload.previous_digest,
+        payload.health_summary,
+    )
     db.commit()
     return to_robot(db, get_robot(db, robot_id))
 
@@ -356,6 +367,9 @@ def get_desired(
     dependencies=[Depends(operator)],
 )
 def set_desired(robot_id: UUID, payload: DesiredUpdate, db: DB) -> DesiredOut:
+    lock_changes(db)
+    if active_member(db, robot_id) is not None:
+        fail(409, "rollout_owns_robot", "An active rollout controls this robot")
     get_robot(db, robot_id)
     desired = db.get(DesiredState, robot_id)
     assert desired is not None
