@@ -1,0 +1,10 @@
+stages: [5, 25, 100]
+soak_seconds: 20
+stage_timeout_seconds: 180
+heartbeat_max_age_seconds: 15
+min_samples_per_robot: 3
+max_latency_increase: 0.15
+max_error_rate_increase: 0.10
+max_detection_rate_drop: 0.10
+max_missing_heartbeat_fraction: 0.0
+max_smoke_failures: 0

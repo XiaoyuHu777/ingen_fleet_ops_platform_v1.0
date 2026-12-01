@@ -1,0 +1,32 @@
+services:
+  registry:
+    image: ingen-w06-registry:${W06_BUILD_SHA:-local}
+
+  minio:
+    image: ingen-w06-minio:${W06_BUILD_SHA:-local}
+
+  controller:
+    image: ingen-w06-controller:${W06_BUILD_SHA:-local}
+    build:
+      context: ../..
+      dockerfile: services/controller/Dockerfile
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      OPERATOR_API_KEY: ${OPERATOR_API_KEY:-}
+      CONTROLLER_POLICY_PATH: /app/policy/rollout.yaml
+      CONTROLLER_TICK_SECONDS: ${CONTROLLER_TICK_SECONDS:-1}
+      DEPENDENCY_TIMEOUT_SECONDS: ${DEPENDENCY_TIMEOUT_SECONDS:-2}
+    ports:
+      - "127.0.0.1:${CONTROLLER_PORT:-8001}:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/readyz', timeout=4)"]
+      interval: 2s
+      timeout: 5s
+      retries: 20

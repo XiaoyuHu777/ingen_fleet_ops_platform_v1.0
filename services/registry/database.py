@@ -3,10 +3,10 @@
 from sqlalchemy import URL, create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from services.registry.config import Settings
+from services.registry.config import DatabaseSettings
 
 
-def database_url(settings: Settings) -> URL:
+def database_url(settings: DatabaseSettings) -> URL:
     return URL.create(
         "postgresql+psycopg",
         username=settings.postgres_user,
@@ -17,7 +17,7 @@ def database_url(settings: Settings) -> URL:
     )
 
 
-def make_session_factory(settings: Settings) -> sessionmaker[Session]:
+def make_session_factory(settings: DatabaseSettings) -> sessionmaker[Session]:
     engine = create_engine(
         database_url(settings),
         pool_pre_ping=True,

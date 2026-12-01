@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet Rollouts | inGen Dynamics</title>
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <script src="/dashboard/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="wordmark"><strong>inGen<span> Dynamics</span></strong><span>Fleet Operations</span></div>
+      <form id="connect-form" class="connect-form">
+        <label for="operator-key" class="visually-hidden">Operator key</label>
+        <input id="operator-key" type="password" placeholder="Operator key" autocomplete="off" required>
+        <button type="submit">Connect</button>
+      </form>
+      <div id="session" class="session" hidden>
+        <span class="connection" id="connection" role="status"><span class="live-dot" aria-hidden="true"></span><span id="connection-text">Connected</span></span>
+        <button id="disconnect" class="button-subtle" type="button">Disconnect</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="page-heading">
+      <h1>Fleet rollouts</h1>
+      <button id="open-create" type="button" class="button-primary" hidden>New rollout</button>
+    </div>
+    <p id="message" class="message" role="alert" hidden></p>
+    <p id="signed-out" class="panel empty">Enter the operator key to view or manage rollouts.</p>
+
+    <div id="console" class="console" hidden>
+      <aside class="panel rollout-nav" aria-label="Rollout selection">
+        <div class="panel-heading"><h2>Rollouts</h2><span id="active-count" class="panel-meta"></span></div>
+        <p id="no-rollouts" class="empty" hidden>No rollouts yet.</p>
+        <div id="rollout-list" class="rollout-list"></div>
+      </aside>
+
+      <div id="detail" class="detail" hidden>
+        <section class="panel rollout-overview" aria-labelledby="rollout-title">
+          <div class="panel-heading overview-heading">
+            <div>
+              <div class="subject-line"><h2 id="rollout-title"></h2><span id="rollout-status" class="badge"></span></div>
+              <p id="rollout-selector" class="panel-meta"></p>
+            </div>
+            <div class="control-actions" aria-label="Rollout actions">
+              <button type="button" data-action="pause" hidden>Pause</button>
+              <button type="button" data-action="resume" hidden>Resume</button>
+              <button type="button" data-action="abort" class="button-danger" hidden>Abort</button>
+            </div>
+          </div>
+          <div class="fingerprints">
+            <div><span>Baseline</span><code id="baseline-digest"></code></div>
+            <span aria-hidden="true" class="direction">→</span>
+            <div><span>Target</span><code id="target-digest"></code></div>
+          </div>
+          <p id="rollout-reason" class="rollout-reason" hidden></p>
+        </section>
+
+        <section class="panel stage-panel" aria-labelledby="stage-heading">
+          <div class="panel-heading"><h2 id="stage-heading">Stage progress</h2><span id="stage-overview" class="panel-meta"></span></div>
+          <ol id="stages" class="stages"></ol>
+        </section>
+
+        <div class="overview-grid">
+          <section class="panel health-panel" aria-labelledby="health-heading">
+            <div class="panel-heading"><h2 id="health-heading">Cohort health</h2><span id="health-status" class="badge" hidden></span></div>
+            <p id="health-source" class="panel-meta health-note" hidden></p>
+            <p id="health-message" class="health-note" hidden></p>
+            <div class="table-wrap">
+              <table class="health-table" aria-label="Updated and control cohort metrics">
+                <thead><tr><th scope="col">Metric</th><th scope="col">Updated</th><th scope="col">Control</th></tr></thead>
+                <tbody id="health-rows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel version-panel" aria-labelledby="version-heading">
+            <div class="panel-heading"><h2 id="version-heading">Version distribution</h2><span id="version-scope" class="panel-meta"></span></div>
+            <ul id="version-list" class="version-list"></ul>
+          </section>
+        </div>
+
+        <section class="panel audit-panel" aria-labelledby="audit-heading">
+          <div class="panel-heading"><h2 id="audit-heading">Recent audit events</h2><span class="panel-meta">UTC</span></div>
+          <ol id="audit-list" class="audit-list"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="create-dialog" aria-labelledby="create-heading">
+    <form id="create-form" method="dialog">
+      <div class="dialog-heading"><h2 id="create-heading">New rollout</h2><button type="button" data-close aria-label="Close new rollout">×</button></div>
+      <p class="form-error" role="alert" hidden></p>
+      <label for="create-baseline">Baseline digest</label>
+      <input id="create-baseline" name="baseline_digest" type="text" pattern="sha256:[0-9a-f]{64}" placeholder="sha256:…" spellcheck="false" autocomplete="off" autofocus required>
+      <label for="create-target">Target digest</label>
+      <input id="create-target" name="target_digest" type="text" pattern="sha256:[0-9a-f]{64}" placeholder="sha256:…" spellcheck="false" autocomplete="off" required>
+      <fieldset>
+        <legend>Robot selector</legend>
+        <div class="selector-fields">
+          <label>Platform<input name="platform" type="text" maxlength="128" placeholder="Any"></label>
+          <label>Site<input name="site" type="text" maxlength="128" placeholder="Any"></label>
+          <label>Cohort<input name="cohort" type="text" maxlength="128" placeholder="Any"></label>
+        </div>
+      </fieldset>
+      <div class="dialog-actions"><button data-close type="button">Cancel</button><button class="button-primary" type="submit">Create rollout</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="action-dialog" aria-labelledby="action-heading">
+    <form id="action-form" method="dialog">
+      <div class="dialog-heading"><h2 id="action-heading"></h2><button type="button" data-close aria-label="Close action">×</button></div>
+      <p id="action-description" class="panel-meta"></p>
+      <p class="form-error" role="alert" hidden></p>
+      <label for="action-reason">Reason</label>
+      <input id="action-reason" name="reason" type="text" maxlength="500" autofocus required>
+      <div class="dialog-actions"><button data-close type="button">Cancel</button><button id="action-submit" type="submit"></button></div>
+    </form>
+  </dialog>
+</body>
+</html>

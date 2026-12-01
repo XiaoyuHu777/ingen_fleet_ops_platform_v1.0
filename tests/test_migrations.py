@@ -51,6 +51,10 @@ def exercise_migration(connection: Connection) -> None:
         "artifacts",
         "artifact_audit",
         "artifact_evaluations",
+        "rollouts",
+        "rollout_members",
+        "rollout_stages",
+        "rollout_audit",
     } <= set(inspector.get_table_names())
     assert "ix_reported_states_last_seen" in {
         index["name"] for index in inspector.get_indexes("reported_states")
@@ -73,9 +77,17 @@ def assert_append_only(connection: Connection) -> None:
         "DELETE FROM artifact_audit",
         "UPDATE artifact_evaluations SET policy_digest = 'changed'",
         "DELETE FROM artifact_evaluations",
+        "UPDATE rollout_audit SET event = 'changed'",
+        "DELETE FROM rollout_audit",
     ]
     if connection.dialect.name == "postgresql":
-        operations.extend(("TRUNCATE artifact_audit", "TRUNCATE artifact_evaluations"))
+        operations.extend(
+            (
+                "TRUNCATE artifact_audit",
+                "TRUNCATE artifact_evaluations",
+                "TRUNCATE rollout_audit",
+            )
+        )
     connection.execute(text("""
         INSERT INTO artifacts
             (digest, name, version, signing_key_id, bundle_sha256, size_bytes, state)
@@ -90,6 +102,24 @@ def assert_append_only(connection: Connection) -> None:
             (artifact_digest, policy_digest, evidence_digest, evidence, violations)
         VALUES ('digest', 'policy', 'evidence', '{}', '[]')
     """))
+    rollout_id = "00000000000000000000000000000000"
+    connection.execute(
+        text("""
+        INSERT INTO rollouts
+            (id, target_digest, baseline_digest, selector, policy, status, stage_index,
+             created_at, updated_at, deadline_at)
+        VALUES (:rid, 'digest', 'digest', '{}', '{}', 'pending', -1,
+                CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    """),
+        {"rid": rollout_id},
+    )
+    connection.execute(
+        text("""
+        INSERT INTO rollout_audit (rollout_id, event, details, occurred_at)
+        VALUES (:rid, 'rollout_created', '{}', CURRENT_TIMESTAMP)
+    """),
+        {"rid": rollout_id},
+    )
     for operation in operations:
         with pytest.raises(DBAPIError, match="append-only"), connection.begin_nested():
             connection.execute(text(operation))
