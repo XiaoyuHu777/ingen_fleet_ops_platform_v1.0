@@ -21,10 +21,10 @@ fault-injection drill confirmed rollback in **4.024 s**.
 
 | Week | Focus | Start here |
 | --- | --- | --- |
-| **Week 1** | Architecture, local infrastructure, and CI foundation | [Week 1 review](week-01/README.md) — deliverables, decisions, validation, and the original code snapshot |
-| **Week 2** | Fleet registry, API contract, and robot authentication | [Week 2 review](week-02/README.md) — implementation, migration, contract, tests, and weekly log |
-| **Week 3** | Model packaging and signed artifact registry | [Week 3 review](week-03/README.md) · [PR #2](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/2) |
-| **Week 4** | Evaluation gate and failure-case regression suite | Local validation approved the baseline and rejected the degraded candidate. 88 tests passed with 89.11% branch-aware Registry coverage. [Week 4 review](week-04/README.md) · [PR #3](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/3). |
+| [Week 1](week-01/README.md) | Architecture, local infrastructure, and CI foundation | [Week 1 review](week-01/README.md) — deliverables, decisions, validation, and the original code snapshot |
+| [Week 2](week-02/README.md) | Fleet registry, API contract, and robot authentication | [Week 2 review](week-02/README.md) — implementation, migration, contract, tests, and weekly log |
+| [Week 3](week-03/README.md) | Model packaging and signed artifact registry | [Week 3 review](week-03/README.md) · [PR #2](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/2) |
+| [Week 4](week-04/README.md) | Evaluation gate and failure-case regression suite | Local validation approved the baseline and rejected the degraded candidate. 88 tests passed with 89.11% branch-aware Registry coverage. [Week 4 review](week-04/README.md) · [PR #3](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/3). |
 | [Week 5](week-05/README.md) | Robot agent, fleet simulator, and observability | [Review, reproduction, and evidence](week-05/README.md) |
 | [Week 6](week-06/README.md) | Staged rollout, automatic rollback, and operator dashboard | [Review, reproduction, and measured drills](week-06/README.md) |
 | Weeks 7–8 | Future work | Review entries will be added as work is completed. |
