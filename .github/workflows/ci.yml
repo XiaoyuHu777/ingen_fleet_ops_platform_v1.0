@@ -99,6 +99,18 @@ jobs:
               --trust .week3/keys/public --report ".week5/evidence/$scenario.json" \
               "${fault_args[@]}"
           done
+      - name: Verify staged release restart and automatic rollback under packet loss
+        run: |
+          .venv/bin/python -m sim.rollout_fixtures --baseline .week3/artifact.tar \
+            --signing-key .week3/keys/signing.pem --trust .week3/keys/public \
+            --out .week6/fixtures
+          for scenario in healthy rollback; do
+            .venv/bin/python -m sim.rollout_drill --scenario "$scenario" \
+              --fixtures .week6/fixtures --trust .week3/keys/public \
+              --run-dir ".week6/$scenario" --project "ingen-ci-week6-$scenario" \
+              --registry-port 8025 --controller-port 8027 --loss-percent 10 \
+              --report ".week6/evidence/$scenario.json"
+          done
       - name: Show stack logs and retain no data after this ephemeral CI run
         if: always()
         run: |
@@ -117,6 +129,7 @@ jobs:
             .week3/benchmark.json
             .week4/reports
             .week5/evidence/*.json
+            .week6/evidence/*.json
           include-hidden-files: true
 
   api-compatibility:
@@ -138,10 +151,21 @@ jobs:
             echo "present=false" >> "$GITHUB_OUTPUT"
             echo "No previously published contract on the base branch; initial baseline."
           fi
+          if git cat-file -e "$BASE_SHA:docs/openapi-controller-v1.json" 2>/dev/null; then
+            git show "$BASE_SHA:docs/openapi-controller-v1.json" > .openapi-controller-base.json
+            echo "controller_present=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Reject breaking changes to the published API
         if: steps.base.outputs.present == 'true'
         uses: oasdiff/oasdiff-action/breaking@v0.1.12
         with:
           base: .openapi-base.json
           revision: docs/openapi-v1.json
+          fail-on: ERR
+      - name: Reject breaking changes to the rollout controller contract
+        if: steps.base.outputs.controller_present == 'true'
+        uses: oasdiff/oasdiff-action/breaking@v0.1.12
+        with:
+          base: .openapi-controller-base.json
+          revision: docs/openapi-controller-v1.json
           fail-on: ERR

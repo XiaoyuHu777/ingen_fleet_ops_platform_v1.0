@@ -2,6 +2,7 @@
 
 import json
 import os
+import secrets
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -11,6 +12,18 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 STATE = "/var/lib/ingen-agent"
 CONFIG = "/etc/ingen-sim"
+
+
+def fresh_stack_environment() -> dict[str, str]:
+    return {
+        "POSTGRES_DB": "fleet_sim",
+        "POSTGRES_USER": "fleet_sim",
+        "POSTGRES_PASSWORD": secrets.token_urlsafe(32),
+        "MINIO_ROOT_USER": "fleet_sim",
+        "MINIO_ROOT_PASSWORD": secrets.token_urlsafe(32),
+        "OPERATOR_API_KEY": secrets.token_urlsafe(32),
+        "EVALUATOR_API_KEY": secrets.token_urlsafe(32),
+    }
 
 
 def write_json(target: Path, data: Any) -> None:

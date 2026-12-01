@@ -14,7 +14,7 @@ import httpx
 
 from agent.artifacts import sha256
 from agent.evaluation import Evaluation
-from sim.runtime import Faults, Robot, Runtime, write_json
+from sim.runtime import Faults, Robot, Runtime, fresh_stack_environment, write_json
 
 SITES = ("lab-east", "lab-central", "lab-west")
 
@@ -243,17 +243,9 @@ def wait_for_target(
 def run(args: argparse.Namespace) -> None:
     directory = args.run_dir.resolve()
     directory.mkdir(mode=0o700, parents=True)
-    operator_key = secrets.token_urlsafe(32)
-    evaluator_key = secrets.token_urlsafe(32)
-    stack_environment = {
-        "POSTGRES_DB": "fleet_sim",
-        "POSTGRES_USER": "fleet_sim",
-        "POSTGRES_PASSWORD": secrets.token_urlsafe(32),
-        "MINIO_ROOT_USER": "fleet_sim",
-        "MINIO_ROOT_PASSWORD": secrets.token_urlsafe(32),
-        "OPERATOR_API_KEY": operator_key,
-        "EVALUATOR_API_KEY": evaluator_key,
-    }
+    stack_environment = fresh_stack_environment()
+    operator_key = stack_environment["OPERATOR_API_KEY"]
+    evaluator_key = stack_environment["EVALUATOR_API_KEY"]
     if args.observability:
         token = directory / "prometheus-registry.token"
         token.write_text(secrets.token_urlsafe(32) + "\n")
