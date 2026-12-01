@@ -370,6 +370,19 @@
             ],
             "title": "Max Error Rate Increase"
           },
+          "max_in_flight": {
+            "anyOf": [
+              {
+                "maximum": 20.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max In Flight"
+          },
           "max_latency_increase": {
             "anyOf": [
               {
@@ -724,6 +737,13 @@
             "minimum": 0.0,
             "title": "Max Error Rate Increase",
             "type": "number"
+          },
+          "max_in_flight": {
+            "default": 2,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Max In Flight",
+            "type": "integer"
           },
           "max_latency_increase": {
             "maximum": 1.0,

@@ -232,7 +232,27 @@ class Reconciler:
             member.robot_id,
         )
 
+    def acknowledged(self, member: RolloutMember) -> bool:
+        sample = self.latest.get(member.robot_id)
+        return (
+            sample is not None
+            and member.assigned_at is not None
+            and member.assigned_after_sequence is not None
+            and sample.digest == self.target
+            and sample.sequence > member.assigned_after_sequence
+            and sample.at > at_utc(member.assigned_at)
+            and fresh(sample, self.now, self.policy.heartbeat_max_age_seconds)
+        )
+
     def dispatch(self, states: list[MemberState]) -> None:
+        pending = sum(
+            state.member.assigned_stage is not None
+            and not self.acknowledged(state.member)
+            for state in states
+        )
+        available = self.policy.max_in_flight - pending
+        if available <= 0:
+            return
         for state in states:
             member = state.member
             if member.assigned_stage is not None or not state.enrolled:
@@ -251,6 +271,9 @@ class Reconciler:
                 continue
             if in_window(window, self.now):
                 self.assign(state, sample)
+                available -= 1
+                if available == 0:
+                    return
 
     def write_desired(self, state: MemberState, digest: str, reason: str) -> None:
         state.member.assigned_digest = digest

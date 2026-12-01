@@ -52,6 +52,15 @@ The first fresh degraded report or new smoke failure can halt further exposure
 before the observation window closes. The effective policy is persisted per
 rollout so restart and audit use the same values.
 
+`max_in_flight` limits the number of issued candidate assignments awaiting
+confirmation within a rollout. Its default is two. A slot opens only after
+the Registry has accepted a fresh heartbeat reporting the candidate digest
+with a sequence and receipt time later than the assignment. The limit leaves
+the configured cumulative stage sizes intact. The bake starts once all
+robots in the stage report the candidate. Allow enough stage timeout for the
+expected number of waves, download duration, and heartbeat cadence. Raise
+the limit only after measuring Registry memory and transfer capacity.
+
 ## Recover without guessing the running version
 
 Record desired assignments and observations as separate audit events. A

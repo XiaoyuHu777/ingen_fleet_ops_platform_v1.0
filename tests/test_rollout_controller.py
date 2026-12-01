@@ -282,7 +282,7 @@ def test_controller_stages_post_assignment_samples_and_persists_restart(
     platform: Platform,
 ) -> None:
     robots = [platform.enroll(site=f"site-{index % 3 + 1}") for index in range(20)]
-    row = platform.post()
+    row = platform.post(policy=payload()["policy"] | {"max_in_flight": 20})
     rollout_id = row["id"]
     assert [stage["target_count"] for stage in row["stages"]] == [1, 5, 20]
     platform.tick()
@@ -321,6 +321,37 @@ def test_controller_stages_post_assignment_samples_and_persists_restart(
         "rollout_succeeded",
         "stage_completed",
     ]
+
+
+def test_dispatch_backpressure_waits_for_a_fresh_target_confirmation(
+    platform: Platform,
+) -> None:
+    robots = [platform.enroll() for _ in range(3)]
+    row = platform.post(policy=payload()["policy"] | {"stages": [100]})
+    assert row["policy"]["max_in_flight"] == 2
+    platform.warm(robots)
+    assigned = [robot for robot in robots if platform.desired(robot) == TARGET]
+    assert len(assigned) == 2
+    [queued] = [robot for robot in robots if robot not in assigned]
+
+    # Neither a replay nor a target report at the command's timestamp clears a slot.
+    platform.heartbeat(assigned[0], TARGET, retry=True, expected=409)
+    platform.heartbeat(assigned[0], TARGET)
+    platform.tick()
+    assert platform.desired(queued) is None
+
+    platform.advance()
+    platform.heartbeat(assigned[1])
+    platform.tick()
+    assert platform.desired(queued) is None
+
+    platform.heartbeat(assigned[0], TARGET)
+    platform.tick()
+    assert platform.desired(queued) == TARGET
+    events = platform.events(row["id"], include_observations="false")
+    assert [a["robot_id"] for a in events if a["event"] == "target_assigned"][
+        -1
+    ] == queued.id
 
 
 def test_fari_window_and_flag_defer_and_operator_can_pause_resume(
