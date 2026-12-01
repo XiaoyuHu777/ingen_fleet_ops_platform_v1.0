@@ -72,7 +72,7 @@ files = ["agent", "services", "tests"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "--cov=services.registry --cov-report=term-missing --cov-report=xml --cov-fail-under=85"
+addopts = "--cov=agent --cov=services.controller --cov=services.registry --cov-report=term-missing --cov-report=xml"
 
 [tool.coverage.run]
 branch = true

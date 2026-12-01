@@ -108,13 +108,16 @@ make secret-scan
 python3 scripts/smoke_stack.py    # requires make up; stops/restores MinIO and PostgreSQL
 ```
 
-`make check` runs Ruff, Black, strict mypy, and pytest with branch-aware coverage
-(minimum 85%). PostgreSQL integration tests require `REGISTRY_TEST_DATABASE_URL`
-pointing to an expendable test database; without it they are skipped. Never point
-this variable at a production database. The test report records which checks were
-actually run. The smoke test checks HTTP 503 on each dependency outage, HTTP 200
-on `/healthz`, and HTTP 200 on recovery. It never removes volumes or writes fleet
-data. It briefly interrupts only this project's two dependencies.
+`make check` runs Ruff, Black, strict mypy, and pytest. Branch-aware coverage is
+reported separately for Agent, Controller, and Registry, with an 85% minimum for
+Registry. The combined `coverage.xml` is uploaded by CI. Use `make coverage-report`
+to reprint the component totals after a test run. PostgreSQL integration tests
+require `REGISTRY_TEST_DATABASE_URL` pointing to an expendable test database;
+without it they are skipped. Never point this variable at a production database.
+The test report records which checks were actually run. The smoke test checks
+HTTP 503 on each dependency outage, HTTP 200 on `/healthz`, and HTTP 200 on
+recovery. It never removes volumes or writes fleet data. It briefly interrupts
+only this project's two dependencies.
 
 Terraform **1.11.3** is the tested tool version. `infra/terraform` is a no-resource,
 no-provider scaffold: format, init, validate and tflint require no Azure credentials
