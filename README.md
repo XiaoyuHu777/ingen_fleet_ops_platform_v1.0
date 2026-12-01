@@ -2,13 +2,20 @@
 
 [![CI checks on main](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/actions/workflows/ci.yml?query=branch%3Amain)
 
-One shared control plane for robot model operations. Aido Rover is the primary
-fleet target. Fari helps check whether the architecture generalises. Week 1
-established the local foundation. Week 2 added a versioned fleet registry with
-separate reported and desired state and per-robot credentials. Week 3 covers
-reproducible ONNX packaging, Ed25519 verification, and a signed artifact registry.
-Week 4 adds a detection benchmark with 140 images across seven slices and an
-audited promotion gate that checks regressions before operator approval.
+InGen Fleet Operations packages and signs ONNX models, checks them for
+regressions, and records operator approval before release to a robot fleet.
+Operators can track staged releases and robot health in a dashboard, while the
+controller automatically rolls back a release when health checks fail.
+
+**Week 6 · Staged rollout and automatic rollback**
+
+With 20 simulated robots and 10% configured packet loss, the staged rollout
+finished in **92.046 s** including a controller restart, and a separate
+fault-injection drill confirmed rollback in **4.024 s**.
+
+[Drill results](week-06/W06_Drill_Results.md) ·
+[Demo recording](week-06/W06_Demo_Recording.mp4) ·
+[CI run for `b57bf30`](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/actions/runs/46734678606)
 
 ## Review by week
 
