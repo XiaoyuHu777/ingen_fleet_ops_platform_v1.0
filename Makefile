@@ -7,7 +7,7 @@ RUN := UV_PYTHON_INSTALL_DIR="$(CURDIR)/.tools/python" UV_CACHE_DIR="$(CURDIR)/.
 TFLINT ?= $(if $(wildcard .tools/bin/tflint),.tools/bin/tflint,tflint)
 GITLEAKS ?= $(if $(wildcard .tools/bin/gitleaks),.tools/bin/gitleaks,gitleaks)
 
-.PHONY: help up ps logs db down migrate setup lint typecheck test check terraform-check secret-scan openapi-check
+.PHONY: help up ps logs db down migrate setup lint typecheck test coverage-report check terraform-check secret-scan openapi-check
 
 help:
 	@printf '%s\n' \
@@ -52,6 +52,13 @@ typecheck:
 
 test:
 	$(RUN) --group robot pytest
+	$(MAKE) coverage-report
+
+coverage-report:
+	@printf '\nBranch-aware coverage by component (%%)\n'
+	@printf 'Agent: '; $(RUN) --group robot coverage report --include='agent/*' --format=total --precision=2
+	@printf 'Controller: '; $(RUN) --group robot coverage report --include='services/controller/*' --format=total --precision=2
+	@printf 'Registry (minimum 85%%): '; $(RUN) --group robot coverage report --include='services/registry/*' --format=total --precision=2 --fail-under=85
 
 check: lint typecheck test
 
