@@ -15,6 +15,8 @@ mkdir -p "$cache_dir"
 scanner=ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 docker image save --output "$archive_dir/image.tar" "$image"
 docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --env HOME=/tmp \
   --env TRIVY_CACHE_DIR=/cache \
   --volume "$cache_dir:/cache" \
   --volume "$archive_dir:/image:ro" \

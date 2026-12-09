@@ -81,13 +81,14 @@ for the separate injected-health-regression measurement under packet loss.
 | Controller crash at 25% | The container exited with 137. It became ready in 2.480 s and preserved the rollout and five assignments. |
 | Corrupted or unsigned upload | Both requests returned 422 with no matching artifact record. The verified original returned 201. |
 | Signing-key rotation | A fresh pilot activated the new signed version in 5.330 s, then rejected the retired key and kept the new version active. |
-| Safety target remeasurement | The interrupted 20-agent rollout completed in 119.042 s, with zero duplicate assignments. A separate 20-agent run with 10% configured packet loss rolled back all 20 in 4.030 s. |
+| Safety target remeasurement | The interrupted 20-agent rollout completed in 119.042 s, and the complete replay took 116.982 s. Both had zero duplicate assignments. A separate 20-agent run with 10% configured packet loss rolled back all 20 in 4.030 s. |
 
-The combined trial captured four cases and the completed rollout before the
-Registry connection dropped during rotation. A fresh one-agent trial proved
-rotation independently. See the [fleet case record](evidence/reliability.json),
-[rotation record](evidence/signing-key-rotation.json), and
-[rollback record](evidence/rollback.json).
+The first combined trial captured four cases and the completed rollout before
+the Registry connection dropped during rotation. A fresh one-agent trial
+proved rotation independently. The harness now stops the 19 idle Agent
+containers before rotating the pilot. A second combined trial passed all five.
+[First trial](evidence/reliability.json) · [Rotation pilot](evidence/signing-key-rotation.json) ·
+[Complete replay](evidence/combined-replay.json) · [Rollback](evidence/rollback.json)
 
 ## Validate the delivery workflow
 

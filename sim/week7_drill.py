@@ -606,6 +606,7 @@ def run(args: argparse.Namespace) -> None:
         False,
         {**env, "CONTROLLER_PORT": str(args.controller_port)},
     )
+    runtime.env["W06_BUILD_SHA"] = runtime.project
     runtime.command.extend(["-f", "infra/local/rollout.compose.yaml"])
     runtime.require_new_project()
     full = args.scenario == "full"

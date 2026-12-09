@@ -29,8 +29,10 @@ candidate. The Registry rejected a corrupted signed package and an unsigned
 package before creating a record. A separate pilot rotated the signing key,
 confirmed a healthy new version and rejected the retired signature on both
 the Registry and Agent. I reran rotation in a fresh project after the
-Registry connection dropped during the combined attempt. The separate
-10-percent packet-loss rollback restored all 20 robots in 4.030 seconds.
+Registry connection dropped during the first combined attempt. The harness
+now stops the 19 idle agents before the signing-key pilot. A complete replay
+then passed all five cases. The separate 10-percent packet-loss rollback
+restored all 20 robots in 4.030 seconds.
 
 For the next review, the most useful handoff is the runbook and the raw
 evidence together. The runbook names the first command for each likely

@@ -1,0 +1,275 @@
+{
+  "started_at_utc": "2026-12-09T17:30:46.915+00:00",
+  "source_revision": "e2a2385a9a471ce0c4c257df4cfc3a7e115a0d70",
+  "source_has_uncommitted_changes": true,
+  "fleet_size": 20,
+  "configured_packet_loss_percent": 0,
+  "result": "pass",
+  "corrupted_upload": {
+    "observed_at_utc": "2026-12-09T17:31:04.183+00:00",
+    "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+    "corrupted": {
+      "http_status": 422,
+      "code": "payload_hash_mismatch",
+      "request_id": "962869f4-cdfe-43ac-8541-7d94599b81a9",
+      "request_seconds": 0.188
+    },
+    "unsigned": {
+      "http_status": 422,
+      "code": "unsigned",
+      "request_id": "2cd83d73-8af6-4039-b4a7-e4ddb47b75b6",
+      "request_seconds": 0.173
+    },
+    "matching_registry_records_after_rejection": 0,
+    "valid_reupload": {
+      "http_status": 201,
+      "code": null,
+      "request_id": "62c4c502-d921-4eb6-a981-929c4fc3d1e0"
+    },
+    "valid_reupload_seconds": 0.287
+  },
+  "object_store_outage": {
+    "injected_at_utc": "2026-12-09T17:31:59.983+00:00",
+    "bundle_bytes": 26204160,
+    "before_outage_partial_bytes": 737280,
+    "staged_bytes_when_unavailable": 1277952,
+    "registry_ready_during_outage": {
+      "http_status": 503,
+      "status": "not_ready",
+      "dependencies": {
+        "object_store": "unavailable",
+        "database": "ok"
+      }
+    },
+    "failed_range": {
+      "event": "bundle_download",
+      "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+      "status": 503,
+      "request-id": "27eb1378-077a-4020-813a-043ac480f0b9",
+      "duration_ms": 6.93,
+      "range_offset": 1277952
+    },
+    "baseline_retained": true,
+    "recovery_range": {
+      "event": "download_complete",
+      "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+      "request-id": "-",
+      "resumed_bytes": 1277952,
+      "bytes": 26204160
+    },
+    "verified_activation": {
+      "event": "artifact_activated",
+      "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+      "request-id": "-"
+    },
+    "injection_to_failed_range_seconds": 2.742,
+    "restart_to_healthy_candidate_seconds": 24.963
+  },
+  "database_outage": {
+    "injected_at_utc": "2026-12-09T17:32:37.010+00:00",
+    "ready_during_outage": {
+      "registry": {
+        "http_status": 503,
+        "status": "not_ready",
+        "dependencies": {
+          "object_store": "ok",
+          "database": "unavailable"
+        }
+      },
+      "controller": {
+        "http_status": 503,
+        "status": "not_ready"
+      }
+    },
+    "registry_liveness_http_status": 200,
+    "injection_to_detection_seconds": 0.243,
+    "restart_to_ready_seconds": 0.42,
+    "ready_after_recovery": {
+      "registry": {
+        "http_status": 200,
+        "status": "ready",
+        "dependencies": {
+          "object_store": "ok",
+          "database": "ok"
+        }
+      },
+      "controller": {
+        "http_status": 200,
+        "status": "ready"
+      }
+    },
+    "before": {
+      "rollout_id": "634a300d-e735-40c6-8098-12c8dfd8f44c",
+      "status": "running",
+      "stage_percent": 5,
+      "targeted_robot_ids": [
+        "c1a95880-926d-4bf1-9252-6fa62f576f26"
+      ],
+      "candidate_reported_robot_ids": []
+    },
+    "after": {
+      "rollout_id": "634a300d-e735-40c6-8098-12c8dfd8f44c",
+      "status": "running",
+      "stage_percent": 5,
+      "targeted_robot_ids": [
+        "c1a95880-926d-4bf1-9252-6fa62f576f26"
+      ],
+      "candidate_reported_robot_ids": []
+    }
+  },
+  "controller_crash": {
+    "injected_at_utc": "2026-12-09T17:33:07.139+00:00",
+    "detection": "ConnectError",
+    "container_before": {
+      "StartedAt": "2026-12-09T17:31:02.082125718Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "Running": true,
+      "ExitCode": 0
+    },
+    "container_exited": {
+      "StartedAt": "2026-12-09T17:31:02.082125718Z",
+      "FinishedAt": "2026-12-09T17:33:07.215477179Z",
+      "Running": false,
+      "ExitCode": 137
+    },
+    "container_restarted": {
+      "StartedAt": "2026-12-09T17:33:08.121902804Z",
+      "FinishedAt": "2026-12-09T17:33:07.215477179Z",
+      "Running": true,
+      "ExitCode": 0
+    },
+    "injection_to_detection_seconds": 0.347,
+    "restart_to_ready_seconds": 2.029,
+    "before": {
+      "rollout_id": "634a300d-e735-40c6-8098-12c8dfd8f44c",
+      "status": "running",
+      "stage_percent": 25,
+      "targeted_robot_ids": [
+        "c1a95880-926d-4bf1-9252-6fa62f576f26",
+        "3c0bbfda-4d30-4e79-aa86-7ea981396fab",
+        "c92c08b4-6bb2-45d3-85ad-34ca9f9506e5",
+        "6121083e-6bbd-49d8-89aa-0ebceb40c64f",
+        "b1e5d544-6aef-4afc-b3e8-a708dca3d50a"
+      ],
+      "candidate_reported_robot_ids": [
+        "c1a95880-926d-4bf1-9252-6fa62f576f26",
+        "3c0bbfda-4d30-4e79-aa86-7ea981396fab",
+        "c92c08b4-6bb2-45d3-85ad-34ca9f9506e5"
+      ]
+    },
+    "after": {
+      "rollout_id": "634a300d-e735-40c6-8098-12c8dfd8f44c",
+      "status": "running",
+      "stage_percent": 25,
+      "targeted_robot_ids": [
+        "c1a95880-926d-4bf1-9252-6fa62f576f26",
+        "3c0bbfda-4d30-4e79-aa86-7ea981396fab",
+        "c92c08b4-6bb2-45d3-85ad-34ca9f9506e5",
+        "6121083e-6bbd-49d8-89aa-0ebceb40c64f",
+        "b1e5d544-6aef-4afc-b3e8-a708dca3d50a"
+      ],
+      "candidate_reported_robot_ids": [
+        "c1a95880-926d-4bf1-9252-6fa62f576f26",
+        "3c0bbfda-4d30-4e79-aa86-7ea981396fab",
+        "c92c08b4-6bb2-45d3-85ad-34ca9f9506e5"
+      ]
+    }
+  },
+  "rollout_remeasurement": {
+    "rolled_out_in_seconds": 116.982413,
+    "assignments_by_stage": {
+      "5": 1,
+      "25": 5,
+      "100": 20
+    },
+    "duplicate_assignments": 0,
+    "final": {
+      "rollout_id": "634a300d-e735-40c6-8098-12c8dfd8f44c",
+      "status": "succeeded",
+      "stage_percent": 100,
+      "targeted_robot_ids": [
+        "c1a95880-926d-4bf1-9252-6fa62f576f26",
+        "3c0bbfda-4d30-4e79-aa86-7ea981396fab",
+        "c92c08b4-6bb2-45d3-85ad-34ca9f9506e5",
+        "6121083e-6bbd-49d8-89aa-0ebceb40c64f",
+        "b1e5d544-6aef-4afc-b3e8-a708dca3d50a",
+        "0cd4d31c-60d2-4332-ad35-f1c0db48d071",
+        "823076b2-9f8b-4b0f-813a-84c80293198c",
+        "665c4ba4-0d70-420d-ae1f-58c5a95edc2d",
+        "0015d58c-c34a-486b-a2e5-7b41feef7a18",
+        "b18b1c8c-89ff-4442-a0c6-fa529f66f1a8",
+        "4fc63c7b-8cac-4763-8360-a33b970cb6ad",
+        "f96ff960-e54c-41e2-aa22-4281b257622c",
+        "35779760-f35d-4ce5-8cfe-b5de43d35795",
+        "4b9f312c-2afa-4cf2-8369-9df619331754",
+        "c06b1394-a4c6-4062-8ace-c5cd82ef08cb",
+        "7a850ab8-dd51-444b-9b43-9273f5b0006b",
+        "11060b1c-8f62-480f-a6fa-62b78e14cffb",
+        "b8d59def-47cd-4c69-8b8e-90203acee55c",
+        "fe423440-ab4b-4a31-96e9-315cc9df83c9",
+        "32dbc43a-9bcc-4148-ab9a-e0679441842b"
+      ],
+      "candidate_reported_robot_ids": [
+        "c1a95880-926d-4bf1-9252-6fa62f576f26",
+        "3c0bbfda-4d30-4e79-aa86-7ea981396fab",
+        "c92c08b4-6bb2-45d3-85ad-34ca9f9506e5",
+        "6121083e-6bbd-49d8-89aa-0ebceb40c64f",
+        "b1e5d544-6aef-4afc-b3e8-a708dca3d50a",
+        "0cd4d31c-60d2-4332-ad35-f1c0db48d071",
+        "823076b2-9f8b-4b0f-813a-84c80293198c",
+        "665c4ba4-0d70-420d-ae1f-58c5a95edc2d",
+        "0015d58c-c34a-486b-a2e5-7b41feef7a18",
+        "b18b1c8c-89ff-4442-a0c6-fa529f66f1a8",
+        "4fc63c7b-8cac-4763-8360-a33b970cb6ad",
+        "f96ff960-e54c-41e2-aa22-4281b257622c",
+        "35779760-f35d-4ce5-8cfe-b5de43d35795",
+        "4b9f312c-2afa-4cf2-8369-9df619331754",
+        "c06b1394-a4c6-4062-8ace-c5cd82ef08cb",
+        "7a850ab8-dd51-444b-9b43-9273f5b0006b",
+        "11060b1c-8f62-480f-a6fa-62b78e14cffb",
+        "b8d59def-47cd-4c69-8b8e-90203acee55c",
+        "fe423440-ab4b-4a31-96e9-315cc9df83c9",
+        "32dbc43a-9bcc-4148-ab9a-e0679441842b"
+      ]
+    }
+  },
+  "signing_key_rotation": {
+    "started_at_utc": "2026-12-09T17:34:30.712+00:00",
+    "retired_at_utc": "2026-12-09T17:34:55.311+00:00",
+    "old_key_id": "2707f07bbe3993ee54fdce31f57a641d8ec2673e51d683244dbae51561628c14",
+    "new_key_id": "d5885d650894098f3604fd58ab402ab25f0020a16f1ef90e4de8f5af48106c72",
+    "new_digest": "sha256:3a885226bc23bb539d8b9711ef7c85ab436484c79772025dd5a0b1c9bf8c8cb8",
+    "new_key_before_trust": {
+      "http_status": 422,
+      "code": "wrong_key",
+      "request_id": "9561d7e5-f87d-498c-8e41-8971327c515c",
+      "request_seconds": 0.201
+    },
+    "old_key_during_overlap": {
+      "http_status": 200,
+      "code": null,
+      "request_id": "c47a5934-6803-4cfa-b297-8b8fa1b61193"
+    },
+    "old_key_after_retirement": {
+      "http_status": 422,
+      "code": "wrong_key",
+      "request_id": "4361c700-4297-4dda-ba3c-2c8858c33583",
+      "request_seconds": 0.172
+    },
+    "agent_rejects_retired_key": {
+      "event": "verification_failed",
+      "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+      "request-id": "-",
+      "error": "wrong_key"
+    },
+    "pilot_kept_rotated_artifact": true,
+    "pilot_activation_seconds": 23.871,
+    "full_probe_seconds": 27.451
+  },
+  "finished_at_utc": "2026-12-09T17:34:58.163+00:00",
+  "recording_basis": {
+    "runner_source_sha256": "99b89a405215316b531b7824d5ad9470e3c0a90cdfe3ae506238ecc3c85612e4",
+    "docker_engine": "29.4.3 linux/arm64",
+    "post_run_packaging_change": "Built image tags now use the Compose project name."
+  }
+}
