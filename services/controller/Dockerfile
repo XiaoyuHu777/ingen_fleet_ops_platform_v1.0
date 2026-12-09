@@ -3,7 +3,7 @@ FROM python:3.11.14-slim-bookworm
 COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev --no-install-project
+RUN uv sync --locked --no-default-groups --no-install-project
 COPY agent ./agent
 COPY services ./services
 COPY policy ./policy

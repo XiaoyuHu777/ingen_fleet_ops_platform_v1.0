@@ -1,0 +1,24 @@
+variable "name" {
+  description = "Azure-compatible resource name or prefix supplied by the environment."
+  type        = string
+}
+
+variable "location" {
+  description = "Azure region for the regional resources."
+  type        = string
+}
+
+variable "resource_group_name" {
+  description = "Name of the sandbox resource group."
+  type        = string
+}
+
+variable "tags" {
+  description = "Owner, environment, cost centre and UTC expiry applied to taggable resources."
+  type        = map(string)
+}
+
+variable "log_analytics_workspace_id" {
+  description = "Workspace receiving registry authentication and repository events."
+  type        = string
+}

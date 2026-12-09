@@ -18,6 +18,10 @@ dependencies = [
 ]
 
 [dependency-groups]
+azure = [
+    "azure-identity==1.27.1",
+    "azure-storage-blob==12.31.1",
+]
 robot = [
     "httpx==0.28.1",
     "numpy==2.2.6",
@@ -43,6 +47,7 @@ dev = [
 
 [tool.uv]
 package = false
+default-groups = ["dev", "azure"]
 
 [tool.uv.sources]
 torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]

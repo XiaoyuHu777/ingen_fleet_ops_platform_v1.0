@@ -27,7 +27,8 @@ fault-injection drill confirmed rollback in **4.024 s**.
 | [Week 4](week-04/README.md) | Evaluation gate and failure-case regression suite | Local validation approved the baseline and rejected the degraded candidate. 88 tests passed with 89.11% branch-aware Registry coverage. [Week 4 review](week-04/README.md) · [PR #3](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/3). |
 | [Week 5](week-05/README.md) | Robot agent, fleet simulator, and observability | [Review, reproduction, and evidence](week-05/README.md) |
 | [Week 6](week-06/README.md) | Staged rollout, automatic rollback, and operator dashboard | [Review, reproduction, and measured drills](week-06/README.md) |
-| Weeks 7–8 | Future work | Review entries will be added as work is completed. |
+| [Week 7](week-07/README.md) | Terraform, delivery pipeline, and failure drills | [Local deployment, cloud configuration, and evidence](week-07/README.md) |
+| Week 8 | Release and capstone | Review entry will be added when the release is ready. |
 
 Each review page links to that week's evidence. Source code remains in the
 shared service tree because subsequent weeks build on the previous work.
@@ -116,11 +117,13 @@ actually run. The smoke test checks HTTP 503 on each dependency outage, HTTP 200
 on `/healthz`, and HTTP 200 on recovery. It never removes volumes or writes fleet
 data. It briefly interrupts only this project's two dependencies.
 
-Terraform **1.11.3** is the tested tool version. `infra/terraform` is a no-resource,
-no-provider scaffold: format, init, validate and tflint require no Azure credentials
-and create no billable resources. Never run cloud apply as part of Week 1 setup.
-The committed `infra/terraform/terraform.tfvars.example` contains only the
-non-secret `platform_name` input; real `.tfvars` files are ignored.
+Terraform **1.11.3** validates both Week 7 environments with
+`make terraform-check`. The test files use mock providers for plan assertions
+and run with backend initialization disabled. The
+[Week 7 quickstart](week-07/README.md#start-the-complete-local-stack)
+starts the complete local control plane and observability stack through Docker.
+The [Azure sandbox configuration](infra/terraform/envs/azure-sandbox/)
+documents the official company access required for cloud validation and deployment.
 
 `.github/workflows/ci.yml` runs on every push and pull request with Python,
 Terraform, secret-scan, contract, and stack checks. The Week 1 [verified main run](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/actions/runs/40047956211)

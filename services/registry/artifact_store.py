@@ -1,4 +1,4 @@
-"""Store one complete signed bundle at each content address in MinIO."""
+"""Store one complete signed bundle at each content address."""
 
 from io import BytesIO
 from typing import Protocol
@@ -10,6 +10,10 @@ from urllib3.exceptions import HTTPError
 from agent.artifacts import MAX_BUNDLE_BYTES
 
 MEDIA_TYPE = "application/x-tar"
+
+
+def bundle_object_name(digest: str) -> str:
+    return f"sha256/{digest}/artifact.tar"
 
 
 class StoreUnavailable(RuntimeError):
@@ -27,13 +31,9 @@ class MinioArtifactStore:
         self.client = client
         self.bucket = bucket
 
-    @staticmethod
-    def object_name(digest: str) -> str:
-        return f"sha256/{digest}/artifact.tar"
-
     def existing(self, digest: str) -> bytes | None:
         try:
-            stat = self.client.stat_object(self.bucket, self.object_name(digest))
+            stat = self.client.stat_object(self.bucket, bundle_object_name(digest))
         except S3Error as error:
             if error.code in {"NoSuchBucket", "NoSuchKey", "NoSuchObject"}:
                 return None
@@ -54,7 +54,7 @@ class MinioArtifactStore:
                         raise
             self.client.put_object(
                 self.bucket,
-                self.object_name(digest),
+                bundle_object_name(digest),
                 BytesIO(data),
                 len(data),
                 content_type=MEDIA_TYPE,
@@ -66,7 +66,7 @@ class MinioArtifactStore:
     def read(self, digest: str, offset: int, length: int) -> bytes:
         try:
             response = self.client.get_object(
-                self.bucket, self.object_name(digest), offset=offset, length=length
+                self.bucket, bundle_object_name(digest), offset=offset, length=length
             )
             try:
                 data = response.read(length + 1)

@@ -1,0 +1,4 @@
+networks:
+  default:
+    external: true
+    name: ${W07_DOCKER_NETWORK:?Run through the Week 7 Terraform environment}
