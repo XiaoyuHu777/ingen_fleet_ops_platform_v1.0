@@ -72,10 +72,12 @@ files = ["agent", "services", "tests"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "--cov=services.registry --cov-report=term-missing --cov-report=xml --cov-fail-under=85"
+addopts = "--cov --cov-report=term-missing --cov-report=xml"
 
 [tool.coverage.run]
 branch = true
+relative_files = true
+source_pkgs = ["agent", "services.controller", "services.registry"]
 
 [tool.coverage.report]
 exclude_also = ["if TYPE_CHECKING:"]

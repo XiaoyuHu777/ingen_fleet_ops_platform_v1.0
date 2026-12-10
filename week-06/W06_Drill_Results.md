@@ -92,8 +92,9 @@ barrier. The accepted stage thresholds stayed unchanged.
 
 ## Verification and image scan
 
-Local quality checks passed with 121 tests and 90.89% coverage. The Registry
-and controller OpenAPI snapshots and the Terraform checks passed. The
+Local quality checks passed with 121 tests and 90.89% branch-aware Registry
+coverage. The Registry and controller OpenAPI snapshots and the Terraform
+checks passed. The
 [controller PR checks](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/actions/runs/46731388039)
 passed before merge. The repository workflow also reruns the two drills on PRs.
 
