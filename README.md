@@ -27,7 +27,7 @@ fault-injection drill confirmed rollback in **4.024 s**.
 | 4 | Evaluation gate and regression tests | [Review](week-04/README.md) · [Evaluation results](docs/W04_Evaluation_Report/README.md) · [PR #3](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/3) |
 | 5 | Robot Agent, 20-robot simulator, and monitoring | [Review](week-05/README.md) · [Fleet convergence](week-05/evidence/fleet-convergence.json) |
 | 6 | Staged rollout, automatic rollback, and dashboard | [Review](week-06/README.md) · [Measured drills](week-06/W06_Drill_Results.md) |
-| 7 | Terraform, delivery pipeline, and failure drills | [Review](week-07/README.md) · [Five-drill replay](week-07/evidence/combined-replay.json) · [PR #11](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/11) |
+| 7 | Terraform, delivery pipeline, and failure drills | [Review](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/blob/a7c7d3b8ab8ff983763236a77db955e596bf7179/week-07/README.md) · [Five-drill replay](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/blob/a7c7d3b8ab8ff983763236a77db955e596bf7179/week-07/evidence/combined-replay.json) · [PR #11](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/11) |
 | 8 | v1.0.0 release and capstone | Pending |
 
 [Weekly logs and supporting documents](weekly/README.md)
