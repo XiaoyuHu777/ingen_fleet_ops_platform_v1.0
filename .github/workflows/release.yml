@@ -1,0 +1,237 @@
+name: Week 7 delivery
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Company sandbox operation
+        type: choice
+        options:
+          - offline
+          - azure-plan
+          - azure-foundation
+          - azure-apply
+          - azure-destroy
+        default: offline
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  quality:
+    # pull_request already runs the same reusable checks through ci.yml.
+    if: github.event_name == 'workflow_dispatch' && inputs.operation != 'azure-destroy'
+    uses: ./.github/workflows/ci.yml
+
+  terraform:
+    name: Terraform and storage policy
+    if: github.event_name == 'pull_request' || inputs.operation != 'azure-destroy'
+    runs-on: ubuntu-latest
+    env:
+      TF_IN_AUTOMATION: "true"
+      TF_INPUT: "false"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: "0.9.6"
+          python-version: "3.11.14"
+          enable-cache: "false"
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: "1.11.3"
+          terraform_wrapper: false
+      - name: Check formatting and install checksum-verified TFLint
+        run: |
+          terraform fmt -check -recursive infra/terraform
+          python scripts/install_tools.py
+      - name: Initialize and validate both environments without credentials
+        run: |
+          for root in infra/terraform/envs/local infra/terraform/envs/azure-sandbox; do
+            terraform -chdir="$root" init -backend=false -input=false -lockfile=readonly
+            terraform -chdir="$root" validate -no-color
+            .tools/bin/tflint --chdir="$root" --config="$GITHUB_WORKSPACE/infra/terraform/.tflint.hcl"
+          done
+          for module in infra/terraform/modules/*; do
+            .tools/bin/tflint --chdir="$module" --config="$GITHUB_WORKSPACE/infra/terraform/.tflint.hcl"
+          done
+      - name: Run local fixture plans
+        run: terraform -chdir=infra/terraform/envs/local test -no-color
+      - name: Generate the credential-free Azure sandbox plan
+        id: mock-plan
+        run: |
+          terraform -chdir=infra/terraform/envs/azure-sandbox test -no-color -verbose \
+            -filter=tests/sandbox.tftest.hcl | tee "$RUNNER_TEMP/azure-mock-plan.txt"
+      - name: Summarize the mocked plan
+        if: always() && steps.mock-plan.outcome != 'skipped'
+        run: |
+          {
+            echo '## Azure sandbox plan with a mocked provider'
+            echo 'Provider schema and plan assertions only. No Azure subscription, backend access or cost.'
+            echo 'The PostgreSQL module outputs are fixtures. AzureRM validates the database module schema separately.'
+            echo
+            echo '~~~text'
+            grep -E '^[[:space:]]*(run |# |Plan:|Success!|Failure!|Error:)' \
+              "$RUNNER_TEMP/azure-mock-plan.txt" | head -c 14000 || true
+            echo
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^[[:space:]]*(run |# |Plan:|Success!|Failure!|Error:)' \
+            "$RUNNER_TEMP/azure-mock-plan.txt" > "$RUNNER_TEMP/pr-mock-plan.txt" ||
+            head -c 14000 "$RUNNER_TEMP/azure-mock-plan.txt" > "$RUNNER_TEMP/pr-mock-plan.txt"
+      - name: Check the network and storage policy and reject a public Blob container fixture
+        run: |
+          uv tool install --python 3.11.14 checkov==3.4.2
+          export PATH="$(uv tool dir --bin):$PATH"
+          bash .github/scripts/check-azure-policy.sh infra/terraform "$RUNNER_TEMP/policy"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && steps.mock-plan.outcome != 'skipped'
+        with:
+          name: azure-mock-plan-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pr-mock-plan.txt
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: terraform-policy-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/policy
+          if-no-files-found: ignore
+          retention-days: 7
+
+  images:
+    name: Build and scan ${{ matrix.service }}
+    if: github.event_name == 'pull_request' || inputs.operation != 'azure-destroy'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: registry
+            dockerfile: services/registry/Dockerfile
+          - service: controller
+            dockerfile: services/controller/Dockerfile
+          - service: agent
+            dockerfile: agent/Dockerfile
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build a Git SHA-tagged image and scan it with Trivy
+        env:
+          SERVICE: ${{ matrix.service }}
+          DOCKERFILE: ${{ matrix.dockerfile }}
+        run: |
+          image="fleet-ops/$SERVICE:$GITHUB_SHA"
+          docker build --file "$DOCKERFILE" --tag "$image" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" .
+          bash .github/scripts/scan-release-image.sh "$image" "$RUNNER_TEMP/trivy/$SERVICE.json" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: trivy-${{ matrix.service }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/trivy/${{ matrix.service }}.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  azure:
+    name: Approved company Azure sandbox
+    # An approved cleanup must remain available after a failed deployment.
+    if: >-
+      !cancelled() &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      inputs.operation != 'offline' &&
+      vars.AZURE_SANDBOX_ENABLED == 'true' &&
+      (inputs.operation == 'azure-destroy' ||
+        (needs.quality.result == 'success' &&
+          needs.terraform.result == 'success' && needs.images.result == 'success'))
+    needs: [quality, terraform, images]
+    runs-on: ${{ vars.AZURE_SANDBOX_RUNNER || 'ubuntu-latest' }}
+    environment: azure-sandbox
+    concurrency:
+      group: azure-sandbox
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    env:
+      AZURE_OPERATION: ${{ inputs.operation }}
+      ARM_USE_OIDC: "true"
+      ARM_USE_AZUREAD: "true"
+      ARM_USE_CLI: "false"
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_name_prefix: ${{ vars.AZURE_NAME_PREFIX }}
+      TF_VAR_location: ${{ vars.AZURE_LOCATION }}
+      TF_VAR_tags: ${{ vars.AZURE_TAGS }}
+      TF_VAR_image_tag: ${{ github.sha }}
+      TF_VAR_key_vault_id: ${{ vars.AZURE_KEY_VAULT_ID }}
+      TF_VAR_postgres_password_secret_uri: ${{ vars.AZURE_POSTGRES_PASSWORD_SECRET_URI }}
+      TF_VAR_operator_key_secret_uri: ${{ vars.AZURE_OPERATOR_KEY_SECRET_URI }}
+      TF_VAR_evaluator_key_secret_uri: ${{ vars.AZURE_EVALUATOR_KEY_SECRET_URI }}
+      TF_VAR_trust_bundle_secret_uri: ${{ vars.AZURE_TRUST_BUNDLE_SECRET_URI }}
+      TF_IN_AUTOMATION: "true"
+      TF_INPUT: "false"
+    steps:
+      - name: Verify that the company environment requires a reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/environments/azure-sandbox" |
+            jq -e 'any(.protection_rules[]; .type == "required_reviewers" and (.reviewers | length > 0))' >/dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: "1.11.3"
+          terraform_wrapper: false
+      - name: Initialize the company Blob backend using OIDC
+        working-directory: infra/terraform/envs/azure-sandbox
+        env:
+          STATE_ACCOUNT: ${{ vars.AZURE_TFSTATE_STORAGE_ACCOUNT }}
+          STATE_CONTAINER: ${{ vars.AZURE_TFSTATE_CONTAINER }}
+          STATE_KEY: ${{ vars.AZURE_TFSTATE_KEY }}
+        run: |
+          : "${ARM_CLIENT_ID:?Configure the company OIDC client ID}"
+          : "${ARM_TENANT_ID:?Configure the company tenant ID}"
+          : "${ARM_SUBSCRIPTION_ID:?Configure the company subscription ID}"
+          : "${STATE_ACCOUNT:?Configure the company state account}"
+          : "${STATE_CONTAINER:?Configure the company state container}"
+          : "${STATE_KEY:?Configure the company state blob key}"
+          cp backend.azurerm.tf.example backend.azurerm.tf
+          terraform init -input=false -lockfile=readonly \
+            -backend-config="storage_account_name=$STATE_ACCOUNT" \
+            -backend-config="container_name=$STATE_CONTAINER" \
+            -backend-config="key=$STATE_KEY"
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        if: inputs.operation == 'azure-apply'
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Run the approved sandbox plan, apply or destroy operation
+        env:
+          TRIVY_CACHE_DIR: ${{ runner.temp }}/trivy-cache
+          TF_VAR_postgres_admin_password: ${{ secrets.AZURE_POSTGRES_ADMIN_PASSWORD }}
+          AZURE_POSTGRES_PASSWORD_VERSION: ${{ vars.AZURE_POSTGRES_PASSWORD_VERSION }}
+        run: bash .github/scripts/deploy-azure-sandbox.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && inputs.operation == 'azure-apply'
+        with:
+          name: azure-image-scans-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/azure-trivy
+          if-no-files-found: ignore
+          retention-days: 7

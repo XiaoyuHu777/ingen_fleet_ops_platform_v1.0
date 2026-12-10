@@ -19,7 +19,7 @@ help:
 	  'make down  Remove this stack; keep its named data volumes.' \
 	  'make setup Install locked Python dependencies with uv (including packaging and evaluation).' \
 	  'make check Run Python lint, format, types, and tests.' \
-	  'make terraform-check Check the no-resource Terraform scaffold.' \
+	  'make terraform-check Validate Terraform and run credential-free plan tests.' \
 	  'make secret-scan Scan public-safe source files with gitleaks.'
 
 up:
@@ -57,9 +57,14 @@ check: lint typecheck test
 
 terraform-check:
 	terraform fmt -check -recursive infra/terraform
-	terraform -chdir=infra/terraform init -backend=false -input=false
-	terraform -chdir=infra/terraform validate
-	$(TFLINT) --chdir=infra/terraform
+	@set -e; \
+	for environment in local azure-sandbox; do \
+		root=infra/terraform/envs/$$environment; \
+		terraform -chdir=$$root init -backend=false -input=false -lockfile=readonly; \
+		terraform -chdir=$$root validate; \
+		terraform -chdir=$$root test; \
+		$(TFLINT) --chdir=$$root --config="$(CURDIR)/infra/terraform/.tflint.hcl"; \
+	done
 
 secret-scan:
 	$(GITLEAKS) dir . --config .gitleaks.toml --redact --no-banner

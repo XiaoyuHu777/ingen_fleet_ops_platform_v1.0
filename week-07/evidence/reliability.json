@@ -1,0 +1,257 @@
+{
+  "started_at_utc": "2026-12-09T17:23:04.265+00:00",
+  "source_revision": "e2a2385a9a471ce0c4c257df4cfc3a7e115a0d70",
+  "source_has_uncommitted_changes": true,
+  "fleet_size": 20,
+  "configured_packet_loss_percent": 0,
+  "result": "failed",
+  "corrupted_upload": {
+    "observed_at_utc": "2026-12-09T17:23:21.981+00:00",
+    "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+    "corrupted": {
+      "http_status": 422,
+      "code": "payload_hash_mismatch",
+      "request_id": "d239eb29-5596-4303-8418-63afd6e07f4f",
+      "request_seconds": 0.186
+    },
+    "unsigned": {
+      "http_status": 422,
+      "code": "unsigned",
+      "request_id": "229b2a16-3d8e-45b1-9a36-2f78cb40ef04",
+      "request_seconds": 0.177
+    },
+    "matching_registry_records_after_rejection": 0,
+    "valid_reupload": {
+      "http_status": 201,
+      "code": null,
+      "request_id": "859a488c-2a13-47c7-9257-7ff9b94a6f52"
+    },
+    "valid_reupload_seconds": 0.278
+  },
+  "object_store_outage": {
+    "injected_at_utc": "2026-12-09T17:24:26.886+00:00",
+    "bundle_bytes": 26204160,
+    "before_outage_partial_bytes": 32768,
+    "staged_bytes_when_unavailable": 573440,
+    "registry_ready_during_outage": {
+      "http_status": 503,
+      "status": "not_ready",
+      "dependencies": {
+        "database": "ok",
+        "object_store": "unavailable"
+      }
+    },
+    "failed_range": {
+      "event": "bundle_download",
+      "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+      "status": 503,
+      "request-id": "9eb1a7e6-0a99-46b6-886f-3618771ce11e",
+      "duration_ms": 5.49,
+      "range_offset": 573440
+    },
+    "baseline_retained": true,
+    "recovery_range": {
+      "event": "download_complete",
+      "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+      "request-id": "-",
+      "resumed_bytes": 573440,
+      "bytes": 26204160
+    },
+    "verified_activation": {
+      "event": "artifact_activated",
+      "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+      "request-id": "-"
+    },
+    "injection_to_failed_range_seconds": 2.51,
+    "restart_to_healthy_candidate_seconds": 27.134
+  },
+  "database_outage": {
+    "injected_at_utc": "2026-12-09T17:25:03.551+00:00",
+    "ready_during_outage": {
+      "registry": {
+        "http_status": 503,
+        "status": "not_ready",
+        "dependencies": {
+          "object_store": "ok",
+          "database": "unavailable"
+        }
+      },
+      "controller": {
+        "http_status": 503,
+        "status": "not_ready"
+      }
+    },
+    "registry_liveness_http_status": 200,
+    "injection_to_detection_seconds": 0.492,
+    "restart_to_ready_seconds": 0.433,
+    "ready_after_recovery": {
+      "registry": {
+        "http_status": 200,
+        "status": "ready",
+        "dependencies": {
+          "object_store": "ok",
+          "database": "ok"
+        }
+      },
+      "controller": {
+        "http_status": 200,
+        "status": "ready"
+      }
+    },
+    "before": {
+      "rollout_id": "dc6903a8-fdc7-47e8-b3ba-2c9dae691e6e",
+      "status": "running",
+      "stage_percent": 5,
+      "targeted_robot_ids": [
+        "a8d94966-794f-4215-869a-266a96605436"
+      ],
+      "candidate_reported_robot_ids": []
+    },
+    "after": {
+      "rollout_id": "dc6903a8-fdc7-47e8-b3ba-2c9dae691e6e",
+      "status": "running",
+      "stage_percent": 5,
+      "targeted_robot_ids": [
+        "a8d94966-794f-4215-869a-266a96605436"
+      ],
+      "candidate_reported_robot_ids": []
+    }
+  },
+  "controller_crash": {
+    "injected_at_utc": "2026-12-09T17:25:30.929+00:00",
+    "detection": "ConnectError",
+    "container_before": {
+      "StartedAt": "2026-12-09T17:23:19.914895964Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "Running": true,
+      "ExitCode": 0
+    },
+    "container_exited": {
+      "StartedAt": "2026-12-09T17:23:19.914895964Z",
+      "FinishedAt": "2026-12-09T17:25:31.013934928Z",
+      "Running": false,
+      "ExitCode": 137
+    },
+    "container_restarted": {
+      "StartedAt": "2026-12-09T17:25:31.901610553Z",
+      "FinishedAt": "2026-12-09T17:25:31.013934928Z",
+      "Running": true,
+      "ExitCode": 0
+    },
+    "injection_to_detection_seconds": 0.3,
+    "restart_to_ready_seconds": 2.48,
+    "before": {
+      "rollout_id": "dc6903a8-fdc7-47e8-b3ba-2c9dae691e6e",
+      "status": "running",
+      "stage_percent": 25,
+      "targeted_robot_ids": [
+        "a8d94966-794f-4215-869a-266a96605436",
+        "06d2d23c-27bd-4735-8009-2ab2899e61f1",
+        "f3dfa7ca-5ca6-4a14-9297-638a3c6d913c",
+        "c6f46bc3-1a1e-4ca0-b2b0-a4217fb96015",
+        "230bdb8e-ad46-4301-98b5-10cbedf20d1c"
+      ],
+      "candidate_reported_robot_ids": [
+        "a8d94966-794f-4215-869a-266a96605436",
+        "06d2d23c-27bd-4735-8009-2ab2899e61f1",
+        "f3dfa7ca-5ca6-4a14-9297-638a3c6d913c"
+      ]
+    },
+    "after": {
+      "rollout_id": "dc6903a8-fdc7-47e8-b3ba-2c9dae691e6e",
+      "status": "running",
+      "stage_percent": 25,
+      "targeted_robot_ids": [
+        "a8d94966-794f-4215-869a-266a96605436",
+        "06d2d23c-27bd-4735-8009-2ab2899e61f1",
+        "f3dfa7ca-5ca6-4a14-9297-638a3c6d913c",
+        "c6f46bc3-1a1e-4ca0-b2b0-a4217fb96015",
+        "230bdb8e-ad46-4301-98b5-10cbedf20d1c"
+      ],
+      "candidate_reported_robot_ids": [
+        "a8d94966-794f-4215-869a-266a96605436",
+        "06d2d23c-27bd-4735-8009-2ab2899e61f1",
+        "f3dfa7ca-5ca6-4a14-9297-638a3c6d913c"
+      ]
+    }
+  },
+  "rollout_remeasurement": {
+    "rolled_out_in_seconds": 119.042498,
+    "assignments_by_stage": {
+      "5": 1,
+      "25": 5,
+      "100": 20
+    },
+    "duplicate_assignments": 0,
+    "final": {
+      "rollout_id": "dc6903a8-fdc7-47e8-b3ba-2c9dae691e6e",
+      "status": "succeeded",
+      "stage_percent": 100,
+      "targeted_robot_ids": [
+        "a8d94966-794f-4215-869a-266a96605436",
+        "06d2d23c-27bd-4735-8009-2ab2899e61f1",
+        "f3dfa7ca-5ca6-4a14-9297-638a3c6d913c",
+        "c6f46bc3-1a1e-4ca0-b2b0-a4217fb96015",
+        "230bdb8e-ad46-4301-98b5-10cbedf20d1c",
+        "7ecbea5f-3843-48cb-bfe7-64aabf766133",
+        "757016c4-e9bc-4933-ad34-ba53865cbc4f",
+        "a5834817-6d2c-4d20-ae6e-9a4bdd2cc626",
+        "6ba202b9-9ab7-4aeb-9914-83f1336389e9",
+        "d139d7b1-10ce-40aa-94a1-f7f0630a65be",
+        "1252c468-9360-44b2-8a85-5a834499a955",
+        "a55edd88-e8c4-411c-a159-4f411c66fee5",
+        "cece3819-e6cf-468a-a5f0-564bbec2140b",
+        "2e2b8acd-aa0a-48e4-9bb7-2edce33c782a",
+        "bae5aad9-b922-44d4-8cd4-a01a90689ba2",
+        "e74bef49-c01c-4147-bba4-faf000eafa87",
+        "89ec8c87-8eda-4a67-bb48-660235f92b36",
+        "68f72529-16e0-4b0c-8c60-7703bdc23ede",
+        "1bca0d67-eb00-4c9b-ab00-d4e81f2e2440",
+        "bf0f3861-ab3e-416c-81b1-ec0ac4128f1c"
+      ],
+      "candidate_reported_robot_ids": [
+        "a8d94966-794f-4215-869a-266a96605436",
+        "06d2d23c-27bd-4735-8009-2ab2899e61f1",
+        "f3dfa7ca-5ca6-4a14-9297-638a3c6d913c",
+        "c6f46bc3-1a1e-4ca0-b2b0-a4217fb96015",
+        "230bdb8e-ad46-4301-98b5-10cbedf20d1c",
+        "7ecbea5f-3843-48cb-bfe7-64aabf766133",
+        "757016c4-e9bc-4933-ad34-ba53865cbc4f",
+        "a5834817-6d2c-4d20-ae6e-9a4bdd2cc626",
+        "6ba202b9-9ab7-4aeb-9914-83f1336389e9",
+        "d139d7b1-10ce-40aa-94a1-f7f0630a65be",
+        "1252c468-9360-44b2-8a85-5a834499a955",
+        "a55edd88-e8c4-411c-a159-4f411c66fee5",
+        "cece3819-e6cf-468a-a5f0-564bbec2140b",
+        "2e2b8acd-aa0a-48e4-9bb7-2edce33c782a",
+        "bae5aad9-b922-44d4-8cd4-a01a90689ba2",
+        "e74bef49-c01c-4147-bba4-faf000eafa87",
+        "89ec8c87-8eda-4a67-bb48-660235f92b36",
+        "68f72529-16e0-4b0c-8c60-7703bdc23ede",
+        "1bca0d67-eb00-4c9b-ab00-d4e81f2e2440",
+        "bf0f3861-ab3e-416c-81b1-ec0ac4128f1c"
+      ]
+    }
+  },
+  "failure_type": "RemoteProtocolError",
+  "finished_at_utc": "2026-12-09T17:27:13.880+00:00",
+  "recording_basis": {
+    "verified_scenarios_in_this_run": [
+      "corrupted_upload",
+      "object_store_outage",
+      "database_outage",
+      "controller_crash"
+    ],
+    "incomplete_scenario": "signing_key_rotation",
+    "detail": "The Registry connection dropped during the post-rollout rotation canary. Earlier scenario results and the completed rollout audit had already been recorded.",
+    "runner_source_sha256": "18b668c0237afa5ab3715998a16d1cdb913fd5114d44eaff19f4992462a59373",
+    "docker_engine": "29.4.3 linux/arm64",
+    "runtime_image_ids": {
+      "agent": "sha256:dfcf4700d471537ef6567ad724089848c1f458b305edf455339591a0e208b54e",
+      "controller": "sha256:4f8f50ee3eb0e0ce82a3549c3f2926843a19157250604b61458ce2be2716daaf",
+      "registry": "sha256:16adbf57c636c7f9e1c2ed5cd211c9d223d8828c18fdabd1cd634fb83fd58f6d",
+      "postgres": "sha256:731499cca67dd6cbb34bbffbf489bda72aa31252b14bcc0eafdccbb92c4b2446",
+      "minio": "sha256:9bc6456192bec30c6292cb850ad312644520e605a1bec8f7b62db71123487ce8"
+    }
+  }
+}

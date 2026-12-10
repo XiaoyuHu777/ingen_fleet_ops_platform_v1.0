@@ -1,0 +1,17 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+name_prefix     = "ingen-sandbox"
+location        = "eastus"
+image_tag       = "0000000000000000000000000000000000000000"
+
+tags = {
+  owner         = "company-owner"
+  env           = "azure-sandbox"
+  "cost-centre" = "company-cost-centre"
+  expiry        = "2027-01-01"
+}
+
+key_vault_id                 = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/company-secrets-rg/providers/Microsoft.KeyVault/vaults/company-sandbox-kv"
+postgres_password_secret_uri = "https://company-sandbox-kv.vault.azure.net/secrets/postgres-password"
+operator_key_secret_uri       = "https://company-sandbox-kv.vault.azure.net/secrets/operator-key"
+evaluator_key_secret_uri      = "https://company-sandbox-kv.vault.azure.net/secrets/evaluator-key"
+trust_bundle_secret_uri       = "https://company-sandbox-kv.vault.azure.net/secrets/artifact-trust-bundle"

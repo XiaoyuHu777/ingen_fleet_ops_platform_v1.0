@@ -1,0 +1,42 @@
+{
+  "started_at_utc": "2026-12-09T17:28:46.794+00:00",
+  "source_revision": "e2a2385a9a471ce0c4c257df4cfc3a7e115a0d70",
+  "source_has_uncommitted_changes": true,
+  "fleet_size": 1,
+  "configured_packet_loss_percent": 0,
+  "result": "pass",
+  "signing_key_rotation": {
+    "started_at_utc": "2026-12-09T17:29:11.694+00:00",
+    "retired_at_utc": "2026-12-09T17:29:17.742+00:00",
+    "old_key_id": "2707f07bbe3993ee54fdce31f57a641d8ec2673e51d683244dbae51561628c14",
+    "new_key_id": "e2f2bbae084d952bafe429f8681af34b89184d5ad0263262092f150989f2dc77",
+    "new_digest": "sha256:3a885226bc23bb539d8b9711ef7c85ab436484c79772025dd5a0b1c9bf8c8cb8",
+    "new_key_before_trust": {
+      "http_status": 422,
+      "code": "wrong_key",
+      "request_id": "396448a7-a892-449c-89a4-e6fc918c3ddd",
+      "request_seconds": 0.185
+    },
+    "old_key_during_overlap": {
+      "http_status": 200,
+      "code": null,
+      "request_id": "e732fa81-68b8-4420-b0a3-d1f7d187e7d1"
+    },
+    "old_key_after_retirement": {
+      "http_status": 422,
+      "code": "wrong_key",
+      "request_id": "f2089384-bd27-4017-a51e-99de6f0ebfbf",
+      "request_seconds": 0.199
+    },
+    "agent_rejects_retired_key": {
+      "event": "verification_failed",
+      "digest": "58172bf9c65c5ad0bb74f64590c6686e7dd437e9171035e679ce8a721c317188",
+      "request-id": "-",
+      "error": "wrong_key"
+    },
+    "pilot_kept_rotated_artifact": true,
+    "pilot_activation_seconds": 5.33,
+    "full_probe_seconds": 7.4
+  },
+  "finished_at_utc": "2026-12-09T17:29:19.094+00:00"
+}

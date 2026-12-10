@@ -1,0 +1,7 @@
+terraform {
+  backend "azurerm" {
+    use_azuread_auth = true
+    use_cli          = false
+    use_oidc         = true
+  }
+}

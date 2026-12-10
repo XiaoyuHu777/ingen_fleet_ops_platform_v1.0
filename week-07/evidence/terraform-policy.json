@@ -1,0 +1,33 @@
+{
+  "recorded_at_utc": "2026-12-09T17:28:34.731418+00:00",
+  "scope": "Static Terraform policy scan of all six Azure modules. Checkov used its bundled policy definitions.",
+  "command": "bash .github/scripts/check-azure-policy.sh infra/terraform",
+  "azure_modules": {
+    "passed": 33,
+    "failed": 0,
+    "skipped": 13,
+    "parsing_errors": 0,
+    "resource_count": 35,
+    "checkov_version": "3.4.2"
+  },
+  "isolated_public_container_test": {
+    "fixture": "Set container_access_type to \"blob\" in an isolated copy of the storage module.",
+    "required_check": "CKV_AZURE_34",
+    "expected_exit_code": 1,
+    "observed_exit_code": 1,
+    "summary": {
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 6,
+      "checkov_version": "3.4.2"
+    },
+    "rejected_resources": [
+      {
+        "check": "CKV_AZURE_34",
+        "resource": "azurerm_storage_container.artifacts"
+      }
+    ]
+  }
+}

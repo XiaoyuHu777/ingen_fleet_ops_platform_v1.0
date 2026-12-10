@@ -17,6 +17,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 from services.registry.api_v1 import router
 from services.registry.artifact_api import router as artifact_router
 from services.registry.artifact_store import ArtifactStore, MinioArtifactStore
+from services.registry.azure_store import AzureArtifactStore
 from services.registry.checks import (
     DependencyChecks,
     LiveDependencyChecks,
@@ -38,7 +39,14 @@ def create_app(
     artifact_store: ArtifactStore | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
-    probes = checks or LiveDependencyChecks(settings)
+    azure_store = None
+    if settings.artifact_store_backend == "azure" and (
+        artifact_store is None or checks is None
+    ):
+        azure_store = AzureArtifactStore.from_settings(settings)
+    probes = checks or LiveDependencyChecks(
+        settings, azure_store.probe if azure_store is not None else None
+    )
     runner = ProbeRunner()
 
     @asynccontextmanager
@@ -58,8 +66,10 @@ def create_app(
         token_file.read_bytes().strip() if token_file is not None else b""
     )
     application.state.session_factory = make_session_factory(settings)
-    application.state.artifact_store = artifact_store or MinioArtifactStore(
-        minio_client(settings), settings.artifact_bucket
+    application.state.artifact_store = (
+        artifact_store
+        or azure_store
+        or MinioArtifactStore(minio_client(settings), settings.artifact_bucket)
     )
     application.include_router(router)
     application.include_router(artifact_router)
