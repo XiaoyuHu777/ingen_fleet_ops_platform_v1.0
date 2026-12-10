@@ -19,20 +19,18 @@ fault-injection drill confirmed rollback in **4.024 s**.
 
 ## Review by week
 
-| Week | Focus | Start here |
-| --- | --- | --- |
-| [Week 1](week-01/README.md) | Architecture, local infrastructure, and CI foundation | [Week 1 review](week-01/README.md) — deliverables, decisions, validation, and the original code snapshot |
-| [Week 2](week-02/README.md) | Fleet registry, API contract, and robot authentication | [Week 2 review](week-02/README.md) — implementation, migration, contract, tests, and weekly log |
-| [Week 3](week-03/README.md) | Model packaging and signed artifact registry | [Week 3 review](week-03/README.md) · [PR #2](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/2) |
-| [Week 4](week-04/README.md) | Evaluation gate and failure-case regression suite | Local validation approved the baseline and rejected the degraded candidate. 88 tests passed with 89.11% branch-aware Registry coverage. [Week 4 review](week-04/README.md) · [PR #3](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/3). |
-| [Week 5](week-05/README.md) | Robot agent, fleet simulator, and observability | [Review, reproduction, and evidence](week-05/README.md) |
-| [Week 6](week-06/README.md) | Staged rollout, automatic rollback, and operator dashboard | [Review, reproduction, and measured drills](week-06/README.md) |
-| [Week 7](week-07/README.md) | Terraform, delivery pipeline, and failure drills | [Local deployment, cloud configuration, and evidence](week-07/README.md) |
-| Week 8 | Release and capstone | Review entry will be added when the release is ready. |
+| Week | Focus | Review and evidence |
+| :---: | --- | --- |
+| 1 | Architecture, local stack, and CI | [Review](week-01/README.md) · [Stack validation](docs/W01_Validation_Report.md) |
+| 2 | Fleet registry, API v1, and robot authentication | [Review](week-02/README.md) · [API contract](docs/W02_API_Contract.md) · [Tests](docs/W02_Test_Report.md) |
+| 3 | ONNX packaging and signed artifacts | [Review](week-03/README.md) · [Artifact contract](docs/W03_Artifact_Contract.md) · [PR #2](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/2) |
+| 4 | Evaluation gate and regression tests | [Review](week-04/README.md) · [Evaluation results](docs/W04_Evaluation_Report/README.md) · [PR #3](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/3) |
+| 5 | Robot Agent, 20-robot simulator, and monitoring | [Review](week-05/README.md) · [Fleet convergence](week-05/evidence/fleet-convergence.json) |
+| 6 | Staged rollout, automatic rollback, and dashboard | [Review](week-06/README.md) · [Measured drills](week-06/W06_Drill_Results.md) |
+| 7 | Terraform, delivery pipeline, and failure drills | [Review](week-07/README.md) · [Five-drill replay](week-07/evidence/combined-replay.json) · [PR #11](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/pull/11) |
+| 8 | v1.0.0 release and capstone | Pending |
 
-Each review page links to that week's evidence. Source code remains in the
-shared service tree because subsequent weeks build on the previous work.
-Week 1's page also links to its fixed code snapshot.
+[Weekly logs and supporting documents](weekly/README.md)
 
 ## Start locally
 
