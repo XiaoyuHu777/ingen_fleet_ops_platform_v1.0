@@ -53,7 +53,7 @@ def create_app(
             engine.dispose()
 
     application = FastAPI(
-        title="inGen Rollout Controller", version="0.6.0", lifespan=lifespan
+        title="inGen Rollout Controller", version="1.0.0", lifespan=lifespan
     )
     application.state.settings = settings
     application.state.policy = policy

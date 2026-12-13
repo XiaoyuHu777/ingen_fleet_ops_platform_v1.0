@@ -28,3 +28,4 @@ new_task_2026-10-26
 **/*.tfvars
 infra/terraform/envs/azure-sandbox/backend.hcl
 eval/golden/images/
+.week8/
