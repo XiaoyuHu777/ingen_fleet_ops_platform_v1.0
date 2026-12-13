@@ -1,0 +1,9 @@
+registry /healthz HTTP 200
+registry /readyz HTTP 200
+controller /readyz HTTP 200
+operator dashboard HTTP 200
+prometheus /-/ready HTTP 200
+grafana /api/health HTTP 200
+registry fleet listing HTTP 200
+controller rollout listing HTTP 200
+prometheus Registry scrape up=1

@@ -1,0 +1,53 @@
+........................................................................ [ 56%]
+........................................................                 [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  .venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.14-final-0 _______________
+
+Name                                   Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------
+agent/__init__.py                          0      0      0      0   100%
+agent/__main__.py                         45     45      8      0     0%   3-58
+agent/artifacts.py                       142     12     28     10    87%   31, 143, 148, 155, 192, 203, 214, 217-218, 220, 229, 232
+agent/download.py                        102     20     36     13    75%   39->48, 61, 78-81, 85-86, 100-101, 106, 116-117, 123, 125, 130, 133-134, 147, 151, 159
+agent/evaluation.py                      100     11     42     10    85%   78, 109, 124, 129, 135, 138, 152, 162, 169, 178-179
+agent/runtime.py                         297     35     58     17    85%   56, 83, 134-135, 143, 192, 209-210, 216, 283-285, 297, 338, 350, 357, 373, 383-384, 390-392, 395-396, 403-404, 417-418, 438, 442, 448, 452-454, 457, 483->485
+agent/settings.py                         53     19     12      1    60%   31-58, 86
+agent/smoke.py                            66     38     14      0    35%   17-20, 30-31, 64-90, 100-127
+agent/storage.py                         124      4     38      5    94%   93, 112, 131, 135->134, 167
+agent/verify.py                           79     19     20      5    76%   54, 68, 78, 81, 104-121, 125
+services/controller/__init__.py            0      0      0      0   100%
+services/controller/api.py               123      9     34      4    92%   69, 165-166, 191, 294-300, 322, 366
+services/controller/app.py                69     10      2      1    85%   51-52, 84-85, 99, 106-108, 115-116
+services/controller/config.py              7      0      0      0   100%
+services/controller/dashboard.py          15      0      2      0   100%
+services/controller/engine.py            310     18    100     12    91%   175, 271, 335->316, 336->338, 436, 438-445, 499, 524->527, 555-561, 630, 632-633, 644-645
+services/controller/health.py            114     11     48     13    85%   34, 74, 116-117, 121->119, 141->144, 144->137, 147, 178, 181, 185, 187, 189, 193
+services/controller/schemas.py           133      4      8      4    94%   72, 74, 79, 98
+services/controller/worker.py             41      3     10      1    92%   34-36, 43->55
+services/registry/__init__.py              0      0      0      0   100%
+services/registry/api_v1.py              164     12     50      2    91%   103, 212-227, 293->295, 350
+services/registry/app.py                 105      6     10      1    94%   46, 160-172, 229-230
+services/registry/artifact_api.py        244      8     58      7    95%   175, 236->240, 244-245, 247, 252, 345, 363, 395
+services/registry/artifact_store.py       51     32     10      0    31%   35-45, 48-64, 67-84
+services/registry/artifact_trust.py       22      2      6      0    93%   30-31
+services/registry/azure_store.py          56      3     10      3    91%   28, 60, 82
+services/registry/checks.py               26      1      4      1    93%   23
+services/registry/config.py               41      3      8      3    88%   55, 58, 64
+services/registry/database.py             13      0      2      0   100%
+services/registry/evaluation_gate.py      67     10     24      8    80%   17->19, 21, 24-27, 35, 38-39, 70, 75, 99, 135
+services/registry/logging.py              23      8      8      1    65%   26, 31-37
+services/registry/metrics.py              41      0     12      0   100%
+services/registry/models.py              135      0      0      0   100%
+services/registry/probes.py               24      0      2      0   100%
+services/registry/rollout_store.py        48      0     22      1    99%   23->25
+services/registry/schemas.py             107      1     10      1    98%   42
+----------------------------------------------------------------------------------
+TOTAL                                   2987    344    696    124    86%
+Coverage XML written to file coverage.xml
+128 passed, 1 warning in 14.63s
