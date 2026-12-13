@@ -989,7 +989,7 @@
   },
   "info": {
     "title": "inGen Rollout Controller",
-    "version": "0.6.0"
+    "version": "1.0.0"
   },
   "openapi": "3.1.0",
   "paths": {

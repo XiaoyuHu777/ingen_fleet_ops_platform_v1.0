@@ -1,0 +1,150 @@
+Sun Dec 13 01:37:30 UTC 2026
+ingen-w08-healthy-9da910-controller-1 78.53MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 129.2MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 45.88MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 117.6MiB / 7.75GiB
+Sun Dec 13 01:37:38 UTC 2026
+ingen-w08-healthy-9da910-controller-1 78.53MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 154.5MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 46.38MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 120.8MiB / 7.75GiB
+Sun Dec 13 01:37:46 UTC 2026
+ingen-w08-healthy-9da910-controller-1 78.53MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 129.6MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 46.73MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 120.8MiB / 7.75GiB
+Sun Dec 13 01:37:54 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 74.02MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 249.5MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 78.65MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 758MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 73.44MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 133.5MiB / 7.75GiB
+agents 20 895.45
+Sun Dec 13 01:38:03 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 73.62MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 249.5MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 78.64MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 133.5MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 57.23MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 158MiB / 7.75GiB
+agents 20 2528.9
+Sun Dec 13 01:38:10 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 73.89MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 249.7MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 78.66MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132.1MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 57.42MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 158.6MiB / 7.75GiB
+agents 20 2524.4
+Sun Dec 13 01:38:18 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 72.52MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 249.8MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 79.16MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 164.7MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 62.5MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 158.7MiB / 7.75GiB
+agents 20 2525
+Sun Dec 13 01:38:26 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 73.97MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 249.8MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 79.3MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132.1MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 62.69MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 161.4MiB / 7.75GiB
+agents 20 2529.1
+Sun Dec 13 01:38:35 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 72.45MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.1MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 79.65MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132.1MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 62.95MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 165.5MiB / 7.75GiB
+agents 20 2616
+Sun Dec 13 01:38:43 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 76.15MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.2MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132.1MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 55.48MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 169.6MiB / 7.75GiB
+agents 20 2547
+Sun Dec 13 01:38:50 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 71.84MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.3MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 70.61MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 62.5MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 169.7MiB / 7.75GiB
+agents 20 2547.2
+Sun Dec 13 01:38:58 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 73.83MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.3MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 71.96MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 235.6MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 63.06MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 175.8MiB / 7.75GiB
+agents 20 2556
+Sun Dec 13 01:39:06 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 71.54MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.4MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 71.25MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 184.6MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 63MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 179.9MiB / 7.75GiB
+agents 20 2571.3
+Sun Dec 13 01:39:15 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 73.51MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.4MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 71.91MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 184.2MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 63.2MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 194.5MiB / 7.75GiB
+agents 20 2580.3
+Sun Dec 13 01:39:23 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 75.39MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.5MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 72.07MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 65.36MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 190.9MiB / 7.75GiB
+agents 20 2591.2
+Sun Dec 13 01:39:30 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 72.66MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.8MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 72.46MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 217.6MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 65.8MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 211.9MiB / 7.75GiB
+agents 20 2600.6
+Sun Dec 13 01:39:38 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 70.52MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.8MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 72.87MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132.2MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 66.26MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 200.4MiB / 7.75GiB
+agents 20 2612.1
+Sun Dec 13 01:39:46 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 76.18MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.8MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 73.42MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 65.84MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 201.1MiB / 7.75GiB
+agents 20 2612.2
+Sun Dec 13 01:39:55 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 75.02MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.6MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 73.79MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 65.87MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 201.1MiB / 7.75GiB
+agents 20 2612.1
+Sun Dec 13 01:40:03 UTC 2026
+ingen-w08-healthy-9da910-prometheus-1 74.06MiB / 7.75GiB
+ingen-w08-healthy-9da910-grafana-1 250.5MiB / 7.75GiB
+ingen-w08-healthy-9da910-controller-1 73.78MiB / 7.75GiB
+ingen-w08-healthy-9da910-registry-1 132.2MiB / 7.75GiB
+ingen-w08-healthy-9da910-postgres-1 65.87MiB / 7.75GiB
+ingen-w08-healthy-9da910-minio-1 201.7MiB / 7.75GiB
+agents 20 2612.1

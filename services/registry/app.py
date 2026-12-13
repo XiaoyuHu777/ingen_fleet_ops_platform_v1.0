@@ -57,7 +57,7 @@ def create_app(
             runner.close()
 
     application = FastAPI(
-        title="InGen Fleet Registry Foundation", version="0.1.0", lifespan=lifespan
+        title="InGen Fleet Registry Foundation", version="1.0.0", lifespan=lifespan
     )
 
     application.state.settings = settings

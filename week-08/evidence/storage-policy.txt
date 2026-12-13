@@ -1,0 +1,9 @@
+{
+  "passed": 33,
+  "failed": 0,
+  "skipped": 13,
+  "parsing_errors": 0,
+  "resource_count": 35,
+  "checkov_version": "3.4.2"
+}
+Verified that CKV_AZURE_34 rejects a public container.

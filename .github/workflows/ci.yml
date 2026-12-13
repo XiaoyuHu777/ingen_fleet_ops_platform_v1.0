@@ -45,6 +45,12 @@ jobs:
         run: make setup
       - name: Ruff, Black, mypy, pytest and coverage
         run: make check
+      - name: Validate recorded capstone evidence and demo commands
+        run: |
+          bash -n week-08/demo.sh
+          .venv/bin/ruff check week-08/*.py
+          .venv/bin/black --check week-08/*.py
+          .venv/bin/python week-08/verify_evidence.py
       - name: Check OpenAPI snapshot matches the app
         run: make openapi-check
       - name: Install checksum-verified tflint and gitleaks

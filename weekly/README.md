@@ -13,7 +13,7 @@ copying or freezing separate versions of the implementation.
 | [5](../week-05/README.md) | Robot agent and fleet observability | [Weekly log](Wk-05-Log.md), [agent design](../docs/W05_Agent_Design.docx), [local activation ADR](../docs/adr/0005-agent-slot-activation.md) |
 | [6](../week-06/README.md) | Staged rollout, automatic rollback, and operator dashboard | [Weekly log](Wk-06-Log.md), [rollout design](../docs/W06_Rollout_Documentation.docx), [drill results](../week-06/W06_Drill_Results.md) |
 | [7](../week-07/README.md) | Terraform, delivery pipeline, and reliability | [Weekly log](Wk-07-Log.md), [drill report](../docs/W07_Drill_Report.docx), [operational runbook](../docs/runbook.md) |
-| 8 | Release and capstone | To be added when the release is ready. |
+| [8](../week-08/README.md) | Release and capstone | [Weekly log](Wk-08-Log.md), [capstone](../docs/W08_Capstone_Deck.pdf), [demo](../week-08/W08_Demo_Recording.mp4), [release checks](../docs/W08_Release_Validation.md) |
 
 Week-specific documents describe the evidence and scope at that point in time;
 consult the root README and current contract for how to run the current version.

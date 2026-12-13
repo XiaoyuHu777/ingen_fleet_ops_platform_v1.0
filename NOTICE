@@ -1,0 +1,55 @@
+InGen Fleet Operations Platform
+Copyright (c) 2026 Xiaoyu Hu
+
+Original project code is available under the MIT License in LICENSE.
+Third-party software, model artifacts, annotations and demonstration media
+retain their respective terms.
+
+YOLOS-Tiny
+
+The packaging examples use hustvl/yolos-tiny by HUST Vision Lab at revision
+da86128da961944dd8e33bb7c1baea46ed0a4753. The upstream model card identifies
+Apache License 2.0. See pipeline/YOLOS-LICENSE.txt and pipeline/YOLOS-NOTICE.txt.
+The project converts the checkpoint to fixed-shape ONNX and defines a
+deployment preprocessing and output contract. The packaging workflow fetches
+the checkpoint and includes the license and notice in its artifact bundle.
+
+https://huggingface.co/hustvl/yolos-tiny/tree/da86128da961944dd8e33bb7c1baea46ed0a4753
+https://github.com/hustvl/YOLOS
+
+COCO 2017 evaluation data
+
+The evaluation labels adapt COCO 2017 validation annotations, published by
+the COCO Consortium under Creative Commons Attribution 4.0 International.
+The labels select a subset and clip or translate boxes to the documented
+coordinate convention. Photographs have individual licenses. The selected
+originals use CC BY 2.0 or CC BY-SA 2.0 as recorded in eval/golden/labels.json.
+That manifest credits each title and creator, gives its Flickr source URL
+and records transforms. Assessment overlays in docs/W04_Evaluation_Report/
+retain the source photo's license. See eval/golden/DATASET.md for the dataset
+card and each report's overlay table for the affected source image.
+
+https://cocodataset.org/#termsofuse
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/2.0/
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Local service components
+
+The local object-store image builds MinIO from source commit
+9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a. Its Dockerfile verifies the source
+archive checksum and copies the upstream GNU Affero General Public License
+into the image.
+
+https://github.com/minio/minio/tree/9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a
+
+Other local service images include PostgreSQL, Prometheus and Grafana.
+Their upstream licenses and bundled component notices apply independently
+of this repository's license.
+
+https://www.postgresql.org/about/licence/
+https://github.com/prometheus/prometheus/blob/v3.11.3/LICENSE
+https://github.com/grafana/grafana/blob/v12.4.3/LICENSE
+
+The release SBOM identifies detected dependency packages. The committed
+uv.lock records exact resolved versions of the Python dependencies.

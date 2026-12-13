@@ -1,0 +1,309 @@
+{
+  "scope": "Local Docker images of the hardened application services. Counts are scanner matches per package and path. Fix availability comes from Trivy FixedVersion.",
+  "revision": "74388843c95864b8048f80dce2860233d3b876ab",
+  "database_updated_utc": "2026-12-12T19:19:00.066135615Z",
+  "platform": "linux/arm64",
+  "base_image": "docker.io/library/python:3.11.14-slim-bookworm@sha256:65a93d69fa75478d554f4ad27c85c1e69fa184956261b4301ebaf6dbb0a3543d",
+  "build_tool_image": "ghcr.io/astral-sh/uv:0.9.6@sha256:4b96ee9429583983fd172c33a02ecac5242d63fb46bc27804748e38c1cc9ad0d",
+  "scanner": "Trivy 0.77.0",
+  "inventory_tool": "syft-1.57.2",
+  "images": {
+    "registry": {
+      "scanned_utc": "2026-12-13T01:32:43.661444596Z",
+      "tag": "ingen-w8-rescan-75capv-registry:74388843c95864b8048f80dce2860233d3b876ab",
+      "image_config_digest": "sha256:416512e85f99d4a803bfb9bc949c2856907b8061e917f2d16171dd13fd08e44d",
+      "trivy_json_sha256": "21116412cf1f90442a45632acd43ac59cd87da7e79777cd443d20871626876d6",
+      "spdx_json_sha256": "2da889723a5bedd4bfd83b1bc2591a5dd1db206f24e51de92d680d82f6599cb8",
+      "findings": {
+        "CRITICAL": {
+          "reported": 2,
+          "fixed_version_listed": 0
+        },
+        "HIGH": {
+          "reported": 69,
+          "fixed_version_listed": 0
+        },
+        "MEDIUM": {
+          "reported": 139,
+          "fixed_version_listed": 1
+        },
+        "LOW": {
+          "reported": 118,
+          "fixed_version_listed": 0
+        },
+        "UNKNOWN": {
+          "reported": 16,
+          "fixed_version_listed": 0
+        }
+      },
+      "critical_or_fix_listed": [
+        {
+          "id": "CVE-2025-7458",
+          "package": "libsqlite3-0",
+          "installed": "3.40.1-2+deb12u2",
+          "fixed_version": null,
+          "status": "affected",
+          "severity": "CRITICAL",
+          "type": "debian"
+        },
+        {
+          "id": "CVE-2023-45853",
+          "package": "zlib1g",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "fixed_version": null,
+          "status": "will_not_fix",
+          "severity": "CRITICAL",
+          "type": "debian"
+        },
+        {
+          "id": "CVE-2026-126360",
+          "package": "opentelemetry-api",
+          "installed": "1.45.1",
+          "fixed_version": "1.45.2",
+          "status": "fixed",
+          "severity": "MEDIUM",
+          "type": "python-pkg"
+        }
+      ],
+      "high_by_package": {
+        "gzip": 1,
+        "libacl1": 1,
+        "libgssapi-krb5-2": 14,
+        "libk5crypto3": 14,
+        "libkrb5-3": 14,
+        "libkrb5support0": 14,
+        "libncursesw6": 1,
+        "libsqlite3-0": 4,
+        "libsystemd0": 1,
+        "libtinfo6": 1,
+        "libudev1": 1,
+        "ncurses-base": 1,
+        "ncurses-bin": 1,
+        "perl-base": 1
+      },
+      "unique_high_advisory_ids": [
+        "CVE-2025-69720",
+        "CVE-2026-107364",
+        "CVE-2026-112315",
+        "CVE-2026-112316",
+        "CVE-2026-112317",
+        "CVE-2026-112318",
+        "CVE-2026-112319",
+        "CVE-2026-112320",
+        "CVE-2026-112321",
+        "CVE-2026-112322",
+        "CVE-2026-112323",
+        "CVE-2026-11822",
+        "CVE-2026-11824",
+        "CVE-2026-118380",
+        "CVE-2026-119079",
+        "CVE-2026-119373",
+        "CVE-2026-119379",
+        "CVE-2026-16742",
+        "CVE-2026-41992",
+        "CVE-2026-54369",
+        "CVE-2026-71199",
+        "CVE-2026-71200",
+        "CVE-2026-9538"
+      ]
+    },
+    "controller": {
+      "scanned_utc": "2026-12-13T01:32:52.556962544Z",
+      "tag": "ingen-w8-rescan-75capv-controller:74388843c95864b8048f80dce2860233d3b876ab",
+      "image_config_digest": "sha256:890a0e9e0d9f4784e3a5aa02409f83db79708908d206fc6ca39d2ad59c984ae8",
+      "trivy_json_sha256": "c543103b68865f9f80f4cccbb0ccf41b7dbd14c244cbf5c938cc7ef397436f70",
+      "spdx_json_sha256": "cae26f4872c44d02cc5b9e8f7467aaba51965e30356cf3b3acd904d76d25e090",
+      "findings": {
+        "CRITICAL": {
+          "reported": 2,
+          "fixed_version_listed": 0
+        },
+        "HIGH": {
+          "reported": 69,
+          "fixed_version_listed": 0
+        },
+        "MEDIUM": {
+          "reported": 139,
+          "fixed_version_listed": 1
+        },
+        "LOW": {
+          "reported": 118,
+          "fixed_version_listed": 0
+        },
+        "UNKNOWN": {
+          "reported": 16,
+          "fixed_version_listed": 0
+        }
+      },
+      "critical_or_fix_listed": [
+        {
+          "id": "CVE-2025-7458",
+          "package": "libsqlite3-0",
+          "installed": "3.40.1-2+deb12u2",
+          "fixed_version": null,
+          "status": "affected",
+          "severity": "CRITICAL",
+          "type": "debian"
+        },
+        {
+          "id": "CVE-2023-45853",
+          "package": "zlib1g",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "fixed_version": null,
+          "status": "will_not_fix",
+          "severity": "CRITICAL",
+          "type": "debian"
+        },
+        {
+          "id": "CVE-2026-126360",
+          "package": "opentelemetry-api",
+          "installed": "1.45.1",
+          "fixed_version": "1.45.2",
+          "status": "fixed",
+          "severity": "MEDIUM",
+          "type": "python-pkg"
+        }
+      ],
+      "high_by_package": {
+        "gzip": 1,
+        "libacl1": 1,
+        "libgssapi-krb5-2": 14,
+        "libk5crypto3": 14,
+        "libkrb5-3": 14,
+        "libkrb5support0": 14,
+        "libncursesw6": 1,
+        "libsqlite3-0": 4,
+        "libsystemd0": 1,
+        "libtinfo6": 1,
+        "libudev1": 1,
+        "ncurses-base": 1,
+        "ncurses-bin": 1,
+        "perl-base": 1
+      },
+      "unique_high_advisory_ids": [
+        "CVE-2025-69720",
+        "CVE-2026-107364",
+        "CVE-2026-112315",
+        "CVE-2026-112316",
+        "CVE-2026-112317",
+        "CVE-2026-112318",
+        "CVE-2026-112319",
+        "CVE-2026-112320",
+        "CVE-2026-112321",
+        "CVE-2026-112322",
+        "CVE-2026-112323",
+        "CVE-2026-11822",
+        "CVE-2026-11824",
+        "CVE-2026-118380",
+        "CVE-2026-119079",
+        "CVE-2026-119373",
+        "CVE-2026-119379",
+        "CVE-2026-16742",
+        "CVE-2026-41992",
+        "CVE-2026-54369",
+        "CVE-2026-71199",
+        "CVE-2026-71200",
+        "CVE-2026-9538"
+      ]
+    },
+    "agent": {
+      "scanned_utc": "2026-12-13T01:32:54.928585712Z",
+      "tag": "ingen-w8-rescan-75capv-agent:74388843c95864b8048f80dce2860233d3b876ab",
+      "image_config_digest": "sha256:544844e8b78010e5af0f6e34a1ad77173bf37da17debf25813a584862fcd431c",
+      "trivy_json_sha256": "7b58fee2bf5d2231079261062f3ab9266bf58c562a1032e05e14021e4b8c9af3",
+      "spdx_json_sha256": "b5fc5576187dfd76a809f93d7d173b6f50bb1d8887655e0507cc1d9d4b4d35b1",
+      "findings": {
+        "CRITICAL": {
+          "reported": 2,
+          "fixed_version_listed": 0
+        },
+        "HIGH": {
+          "reported": 69,
+          "fixed_version_listed": 0
+        },
+        "MEDIUM": {
+          "reported": 139,
+          "fixed_version_listed": 1
+        },
+        "LOW": {
+          "reported": 127,
+          "fixed_version_listed": 0
+        },
+        "UNKNOWN": {
+          "reported": 16,
+          "fixed_version_listed": 0
+        }
+      },
+      "critical_or_fix_listed": [
+        {
+          "id": "CVE-2025-7458",
+          "package": "libsqlite3-0",
+          "installed": "3.40.1-2+deb12u2",
+          "fixed_version": null,
+          "status": "affected",
+          "severity": "CRITICAL",
+          "type": "debian"
+        },
+        {
+          "id": "CVE-2023-45853",
+          "package": "zlib1g",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "fixed_version": null,
+          "status": "will_not_fix",
+          "severity": "CRITICAL",
+          "type": "debian"
+        },
+        {
+          "id": "CVE-2026-126360",
+          "package": "opentelemetry-api",
+          "installed": "1.45.1",
+          "fixed_version": "1.45.2",
+          "status": "fixed",
+          "severity": "MEDIUM",
+          "type": "python-pkg"
+        }
+      ],
+      "high_by_package": {
+        "gzip": 1,
+        "libacl1": 1,
+        "libgssapi-krb5-2": 14,
+        "libk5crypto3": 14,
+        "libkrb5-3": 14,
+        "libkrb5support0": 14,
+        "libncursesw6": 1,
+        "libsqlite3-0": 4,
+        "libsystemd0": 1,
+        "libtinfo6": 1,
+        "libudev1": 1,
+        "ncurses-base": 1,
+        "ncurses-bin": 1,
+        "perl-base": 1
+      },
+      "unique_high_advisory_ids": [
+        "CVE-2025-69720",
+        "CVE-2026-107364",
+        "CVE-2026-112315",
+        "CVE-2026-112316",
+        "CVE-2026-112317",
+        "CVE-2026-112318",
+        "CVE-2026-112319",
+        "CVE-2026-112320",
+        "CVE-2026-112321",
+        "CVE-2026-112322",
+        "CVE-2026-112323",
+        "CVE-2026-11822",
+        "CVE-2026-11824",
+        "CVE-2026-118380",
+        "CVE-2026-119079",
+        "CVE-2026-119373",
+        "CVE-2026-119379",
+        "CVE-2026-16742",
+        "CVE-2026-41992",
+        "CVE-2026-54369",
+        "CVE-2026-71199",
+        "CVE-2026-71200",
+        "CVE-2026-9538"
+      ]
+    }
+  }
+}

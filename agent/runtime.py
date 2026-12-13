@@ -40,7 +40,7 @@ from agent.storage import (
 from agent.verify import BUNDLE_MEMBERS, load_trust, verify_bundle
 from services.registry.schemas import DesiredOut, RobotOut
 
-VERSION = "0.6.0"
+VERSION = "1.0.0"
 FAILURES = ("download", "verification", "smoke_test")
 LOGGER = logging.getLogger("ingen-agent")
 STATE_ERRORS = (OSError, ValueError, httpx.HTTPError)
