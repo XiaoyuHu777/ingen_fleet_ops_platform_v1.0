@@ -1,1 +1,1 @@
-"""Week 1 infrastructure checks; fleet business APIs are intentionally deferred."""
+"""Fleet inventory, signed artifact storage and approval APIs."""

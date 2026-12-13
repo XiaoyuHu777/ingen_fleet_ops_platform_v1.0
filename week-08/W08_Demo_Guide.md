@@ -29,6 +29,8 @@ DEMO=week-08/run_final_demo.py
 
 Expect 140 verified images, a CPU parity and latency summary, matching packaged and signed digests, then two evaluated bundles. Each contains the same YOLOS-Tiny weights. The signed manifests distinguish model versions 1.0.0 and 1.0.1. The demo isolates deployment behaviour and makes no claim about an accuracy improvement.
 
+If a service exits during startup, check that the Python package files in the checkout are readable. Some local tools apply owner-only permissions to empty files. The non-root Docker services need read access to the packaged source. Keep credentials and private keys restricted.
+
 ## Live demonstration
 
 Run this in the same shell. Pass just `rollback` in the loop if only the fault scenario is needed. Each iteration generates new private credentials, migrates PostgreSQL, runs the checks, and removes only its own containers, network and volumes. The script refuses an existing Compose project or a reused output directory.

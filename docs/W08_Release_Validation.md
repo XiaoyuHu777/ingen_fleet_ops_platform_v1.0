@@ -7,7 +7,12 @@
 The release is a local fleet simulator. The application code, Dockerfiles,
 policies, dependency lock and service schemas were tested at
 [74388843](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/commit/74388843c95864b8048f80dce2860233d3b876ab).
-The release also includes the demo driver, reports, inventories and documentation.
+Later commits add the demo driver, reports, inventories, documentation
+and package descriptions. The descriptions replace empty Python package
+markers after a host checkout made some zero-byte files owner-readable
+only. The Registry then failed to import the Agent package inside Docker.
+Keep tracked Python files readable by the non-root runtime user. Private
+runtime files have separate permissions and must stay out of the build.
 The driver runs against a clean checkout and records the application Git revision
 in the manifests and Docker tags. The recorded trial used cached public inputs
 that were verified against the pinned checkpoint and image hashes.
