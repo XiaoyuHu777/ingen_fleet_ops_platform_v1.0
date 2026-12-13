@@ -13,12 +13,15 @@ __pycache__/
 coverage.xml
 htmlcov/
 *.pyc
-infra/terraform/.terraform/
+**/.terraform/
 *.tfstate
 *.tfstate.*
 *.tfplan
-infra/terraform/terraform.tfvars
+*.tfvars
+!*.tfvars.example
 *.auto.tfvars
+infra/terraform/envs/azure-sandbox/backend.azurerm.tf
+infra/terraform/envs/azure-sandbox/backend.hcl
 
 .week3/
 *.pem
@@ -26,3 +29,4 @@ infra/terraform/terraform.tfvars
 .week4/
 .week5/
 .week6/
+.week7/

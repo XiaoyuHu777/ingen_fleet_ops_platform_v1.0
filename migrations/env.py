@@ -3,7 +3,7 @@
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from services.registry.config import Settings
+from services.registry.config import DatabaseSettings
 from services.registry.database import database_url
 from services.registry.models import Base
 
@@ -13,7 +13,7 @@ target_metadata = Base.metadata
 
 def run_migrations_offline() -> None:
     context.configure(
-        url=database_url(Settings()).render_as_string(hide_password=False),
+        url=database_url(DatabaseSettings()).render_as_string(hide_password=False),
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
@@ -33,7 +33,7 @@ def run_migrations_online() -> None:
         return
     section = config.get_section(config.config_ini_section) or {}
     # ConfigParser interpolation treats percent as special; escape URL encoding.
-    section["sqlalchemy.url"] = database_url(Settings()).render_as_string(
+    section["sqlalchemy.url"] = database_url(DatabaseSettings()).render_as_string(
         hide_password=False
     )
     engine = engine_from_config(section, prefix="sqlalchemy.", poolclass=pool.NullPool)

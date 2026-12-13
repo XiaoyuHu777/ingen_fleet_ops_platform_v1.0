@@ -1,0 +1,4 @@
+resource_group_name  = "company-state-rg"
+storage_account_name = "companystateaccount"
+container_name       = "tfstate"
+key                  = "ingen-fleet-ops/azure-sandbox.tfstate"

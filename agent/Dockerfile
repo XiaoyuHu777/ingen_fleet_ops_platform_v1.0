@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends iproute2 \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev --group robot --no-install-project
+RUN uv sync --locked --no-default-groups --group robot --no-install-project
 COPY agent ./agent
 COPY services/__init__.py ./services/__init__.py
 COPY services/registry/__init__.py services/registry/schemas.py ./services/registry/

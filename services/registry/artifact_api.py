@@ -31,9 +31,10 @@ from agent.artifacts import (
     sha256,
 )
 from agent.evaluation import Evaluation
-from agent.verify import load_trust, verify_bundle
+from agent.verify import verify_bundle
 from services.registry.api_v1 import DB, Credential, fail, is_operator, operator
 from services.registry.artifact_store import MEDIA_TYPE, ArtifactStore, StoreUnavailable
+from services.registry.artifact_trust import load_registry_trust
 from services.registry.evaluation_gate import (
     active_policy,
     approval_evidence,
@@ -236,11 +237,12 @@ async def publish_artifact(request: Request, response: Response, db: DB) -> Arti
         if len(length) > 10 or int(length) > MAX_BUNDLE_BYTES:
             fail(413, "body_too_large", "Bundle exceeds the 64 MiB upload limit")
 
-    directory = request.app.state.settings.artifact_trust_dir
     try:
-        trusted = await run_in_threadpool(load_trust, directory) if directory else {}
+        trusted = await run_in_threadpool(
+            load_registry_trust, request.app.state.settings
+        )
     except (ValueError, OSError):
-        fail(503, "trust_unavailable", "Artifact trust directory could not be loaded")
+        fail(503, "trust_unavailable", "Artifact trust could not be loaded")
     if not trusted:
         fail(503, "trust_unavailable", "No artifact signing keys are trusted")
 

@@ -6,6 +6,13 @@ from sqlalchemy.orm import Session, sessionmaker
 from services.registry.config import DatabaseSettings
 
 
+def postgres_tls(settings: DatabaseSettings) -> dict[str, str]:
+    parameters: dict[str, str] = {"sslmode": settings.postgres_sslmode}
+    if settings.postgres_sslmode == "verify-full":
+        parameters["sslrootcert"] = "system"
+    return parameters
+
+
 def database_url(settings: DatabaseSettings) -> URL:
     return URL.create(
         "postgresql+psycopg",
@@ -14,6 +21,7 @@ def database_url(settings: DatabaseSettings) -> URL:
         host=settings.postgres_host,
         port=settings.postgres_port,
         database=settings.postgres_db,
+        query=postgres_tls(settings),
     )
 
 

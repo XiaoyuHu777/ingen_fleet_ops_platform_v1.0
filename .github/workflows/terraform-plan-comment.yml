@@ -1,0 +1,93 @@
+name: Post the mocked Terraform plan to its PR
+
+on:
+  workflow_run:
+    workflows: [Week 7 delivery]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: terraform-comment-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+    steps:
+      # This privileged workflow uses the default-branch definition and never
+      # checks out PR code. It renders the downloaded text as escaped data.
+      - name: Find the current PR and publish its mock plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_RUN_ID: ${{ github.event.workflow_run.id }}
+          PLAN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          PLAN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          PLAN_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          PLAN_HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          PLAN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          [[ "$PLAN_RUN_ID" =~ ^[0-9]+$ && "$PLAN_ATTEMPT" =~ ^[0-9]+$ &&
+             "$PLAN_HEAD_SHA" =~ ^[a-f0-9]{40}$ && -n "$PLAN_HEAD_OWNER" &&
+             -n "$PLAN_HEAD_BRANCH" ]] || exit 0
+
+          matches=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f head="$PLAN_HEAD_OWNER:$PLAN_HEAD_BRANCH" \
+            --jq ".[] | select(.head.sha == \"$PLAN_HEAD_SHA\" or .merge_commit_sha == \"$PLAN_HEAD_SHA\") | .number")
+          [[ "$matches" =~ ^[0-9]+$ ]] || exit 0
+          pr="$matches"
+
+          artifact_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PLAN_RUN_ID/artifacts" \
+            --jq ".artifacts[] | select(.name == \"azure-mock-plan-$PLAN_ATTEMPT\" and
+              .expired == false and .size_in_bytes > 0 and .size_in_bytes < 100000) | .id")
+          [[ "$artifact_id" =~ ^[0-9]+$ ]] || exit 0
+
+          archive="$RUNNER_TEMP/pr-mock-plan.zip"
+          body="$RUNNER_TEMP/pr-mock-plan-comment.md"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$archive"
+          python3 - "$archive" "$body" <<'PY'
+          import html
+          import os
+          import re
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          archive, body = sys.argv[1:]
+          with zipfile.ZipFile(archive) as files:
+              if files.namelist() != ["pr-mock-plan.txt"]:
+                  raise SystemExit("Unexpected mock-plan artifact contents")
+              with files.open("pr-mock-plan.txt") as plan:
+                  plan_text = plan.read(40001).decode("utf-8", errors="replace")
+          plan_text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", plan_text)
+          run_url = (
+              f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
+              f"/actions/runs/{os.environ['PLAN_RUN_ID']}/attempts/{os.environ['PLAN_ATTEMPT']}"
+          )
+          conclusion = html.escape(os.environ["PLAN_CONCLUSION"])
+          escaped_plan = html.escape(plan_text[:14000]).replace("@", "&#64;")
+          Path(body).write_text(
+              "<!-- week7-azure-mock-plan -->\n"
+              "### Azure Terraform plan with mocked provider\n\n"
+              f"Delivery checks concluded **{conclusion}**. [Open the workflow run]({run_url}). "
+              "This plan uses fixture data and requires no Azure subscription. "
+              "PostgreSQL outputs are mocked and the AzureRM schema is validated separately.\n\n"
+              "<details><summary>Terraform plan output</summary>\n\n"
+              f"<pre>{escaped_plan}</pre>\n\n</details>\n",
+              encoding="utf-8",
+          )
+          PY
+
+          comment_id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and
+              (.body | startswith("<!-- week7-azure-mock-plan -->"))) | .id' | tail -n 1)
+          if [[ "$comment_id" =~ ^[0-9]+$ ]]; then
+            jq -Rs '{body: .}' "$body" | gh api --method PATCH \
+              "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --input - --silent
+          else
+            jq -Rs '{body: .}' "$body" | gh api --method POST \
+              "repos/$GITHUB_REPOSITORY/issues/$pr/comments" --input - --silent
+          fi

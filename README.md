@@ -115,11 +115,13 @@ actually run. The smoke test checks HTTP 503 on each dependency outage, HTTP 200
 on `/healthz`, and HTTP 200 on recovery. It never removes volumes or writes fleet
 data. It briefly interrupts only this project's two dependencies.
 
-Terraform **1.11.3** is the tested tool version. `infra/terraform` is a no-resource,
-no-provider scaffold: format, init, validate and tflint require no Azure credentials
-and create no billable resources. Never run cloud apply as part of Week 1 setup.
-The committed `infra/terraform/terraform.tfvars.example` contains only the
-non-secret `platform_name` input; real `.tfvars` files are ignored.
+Terraform **1.11.3** validates both Week 7 environments with
+`make terraform-check`. The test files use mock providers for plan assertions
+and run with backend initialization disabled. The
+[Week 7 quickstart](week-07/README.md#start-the-complete-local-stack)
+starts the complete local control plane and observability stack through Docker.
+The [Azure sandbox configuration](infra/terraform/envs/azure-sandbox/)
+documents the official company access required for cloud validation and deployment.
 
 `.github/workflows/ci.yml` runs on every push and pull request with Python,
 Terraform, secret-scan, contract, and stack checks. The Week 1 [verified main run](https://github.com/XiaoyuHu777/ingen_fleet_ops_platform_v1.0/actions/runs/40047956211)

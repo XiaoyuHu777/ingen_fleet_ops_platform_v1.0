@@ -1,0 +1,56 @@
+{
+  "scanner": {
+    "version": "0.77.0",
+    "container": "ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "database_updated_at_utc": "2026-12-09T13:20:02.076774632Z",
+    "scanner_command": ".github/scripts/scan-release-image.sh"
+  },
+  "scope": "Local ARM64 Docker image archives scanned by the release workflow helper. The Docker daemon image ID and exported image configuration digest are recorded separately. Findings are recorded for review.",
+  "images": [
+    {
+      "service": "agent",
+      "reference": "ingen-w07-reliability-b-agent:local",
+      "docker_image_id": "sha256:dfcf4700d471537ef6567ad724089848c1f458b305edf455339591a0e208b54e",
+      "archive_image_config_digest": "sha256:a8fcb0da466a1ccc15fddb0cfe2fc1e72a7785e26cc0237ba5c2b50e76f13b94",
+      "architecture": "arm64",
+      "completed_at_utc": "2026-12-09T17:24:52.386753549Z",
+      "findings_by_severity": {
+        "CRITICAL": 9,
+        "HIGH": 125,
+        "LOW": 170,
+        "MEDIUM": 219,
+        "UNKNOWN": 24
+      }
+    },
+    {
+      "service": "controller",
+      "reference": "ingen-w06-controller:local",
+      "docker_image_id": "sha256:4f8f50ee3eb0e0ce82a3549c3f2926843a19157250604b61458ce2be2716daaf",
+      "archive_image_config_digest": "sha256:f40b95b1533cd8118f9c34225eb9c18cf8251f0d8db90f169e74d129cb6a669f",
+      "architecture": "arm64",
+      "completed_at_utc": "2026-12-09T17:24:56.521871676Z",
+      "findings_by_severity": {
+        "CRITICAL": 9,
+        "HIGH": 126,
+        "LOW": 161,
+        "MEDIUM": 219,
+        "UNKNOWN": 24
+      }
+    },
+    {
+      "service": "registry",
+      "reference": "ingen-w06-registry:local",
+      "docker_image_id": "sha256:16adbf57c636c7f9e1c2ed5cd211c9d223d8828c18fdabd1cd634fb83fd58f6d",
+      "archive_image_config_digest": "sha256:ab31a46db6ec5549b4da8876134ee7de6269f8bb8de0ec821d343687d51ae68c",
+      "architecture": "arm64",
+      "completed_at_utc": "2026-12-09T17:24:54.703448133Z",
+      "findings_by_severity": {
+        "CRITICAL": 9,
+        "HIGH": 126,
+        "LOW": 161,
+        "MEDIUM": 219,
+        "UNKNOWN": 24
+      }
+    }
+  ]
+}

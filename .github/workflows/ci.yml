@@ -3,6 +3,7 @@ name: Fleet platform checks
 on:
   push:
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -48,7 +49,7 @@ jobs:
         run: make openapi-check
       - name: Install checksum-verified tflint and gitleaks
         run: python scripts/install_tools.py
-      - name: Terraform format, validate and tflint
+      - name: Terraform format, validate, mock plans and TFLint
         run: make terraform-check
       - name: Scan working tree and committed history
         run: |
@@ -111,6 +112,12 @@ jobs:
               --registry-port 8025 --controller-port 8027 --loss-percent 10 \
               --report ".week6/evidence/$scenario.json"
           done
+      - name: Measure and verify all five controlled Week 7 failures
+        run: |
+          .venv/bin/python -m sim.week7_drill \
+            --fixtures .week6/fixtures --trust .week3/keys/public \
+            --run-dir .week7/ci-drills --project ingen-w07-ci-drills \
+            --report .week7/evidence/reliability.json
       - name: Show stack logs and retain no data after this ephemeral CI run
         if: always()
         run: |
@@ -130,6 +137,7 @@ jobs:
             .week4/reports
             .week5/evidence/*.json
             .week6/evidence/*.json
+            .week7/evidence/reliability.json
           include-hidden-files: true
 
   api-compatibility:

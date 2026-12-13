@@ -1,0 +1,48 @@
+{
+  "recorded_date": "2026-12-09",
+  "result": "pass",
+  "checkout": {
+    "method": "Fresh Git clone of a local Week 7 acceptance snapshot",
+    "snapshot": "37c898e6ad47b07e38e65267b6f601cec4855de5",
+    "base_revision": "e2a2385a9a471ce0c4c257df4cfc3a7e115a0d70",
+    "initial_worktree_clean": true,
+    "docker_build_cache_available": true
+  },
+  "runtime": {
+    "host_python": "3.12.7",
+    "terraform": "1.11.3",
+    "docker_engine": "29.4.3",
+    "docker_target": "linux/aarch64",
+    "compose_project": "ingen-week7-local"
+  },
+  "terraform": {
+    "init_lockfile_readonly": "passed",
+    "apply": { "added": 2, "changed": 0, "destroyed": 0 },
+    "post_apply_plan": { "added": 0, "changed": 0, "destroyed": 0 },
+    "destroy": { "destroyed": 2, "named_data_volumes_preserved": true }
+  },
+  "alembic_revision": "0004_rollout_controller",
+  "smoke_before_and_after_runbook_recovery": {
+    "registry_healthz": 200,
+    "registry_readyz": 200,
+    "controller_readyz": 200,
+    "operator_dashboard": 200,
+    "prometheus_ready": 200,
+    "grafana_health": 200,
+    "authenticated_fleet_list": 200,
+    "authenticated_rollout_list": 200,
+    "prometheus_registry_up": 1
+  },
+  "runbook_first_actions": {
+    "database_stop": {
+      "registry_readyz": 503,
+      "registry_database": "unavailable",
+      "controller_readyz": 503
+    },
+    "object_store_stop": {
+      "registry_readyz": 503,
+      "registry_object_store": "unavailable"
+    },
+    "controller_kill": { "container_state": "exited", "exit_code": 137 }
+  }
+}
