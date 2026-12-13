@@ -289,6 +289,48 @@ def test_resume_and_stage_isolation_after_interrupted_transfer(
     assert not part.exists()
 
 
+def test_reconciliation_retries_interrupted_update_with_baseline_active(
+    tmp_path: Path, registry: Registry, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    baseline = registry.activate(package(registry, tmp_path, "1.0.0", b"A"))
+    agent = registry.build_agent()
+    agent.heartbeat()
+    agent.reconcile()
+
+    bundle = package(registry, tmp_path, "1.1.0", b"B")
+    candidate = registry.activate(bundle)
+    registry.stream = Interrupted(bundle[0])
+    registry.calls.clear()
+    part = StagedDownload(agent.state.staging, candidate).part
+    stop = Event()
+    waits: list[float] = []
+
+    def wait(delay: float) -> bool:
+        waits.append(delay)
+        agent.heartbeat()
+        if len(waits) == 1:
+            assert part.stat().st_size == 2 * CHUNK
+            assert registry.report["current_digest"] == f"sha256:{baseline}"
+            assert (agent.state.active / "model.onnx").read_bytes() == b"A" * 120_000
+            assert registry.report["health_summary"]["status"] == "healthy"
+            assert registry.report["health_summary"]["error_count"] == 1
+        else:
+            stop.set()
+        return stop.is_set()
+
+    monkeypatch.setattr(stop, "wait", wait)
+    monkeypatch.setattr("agent.runtime.uniform", lambda *_: 1.0)
+    agent.run_reconciliation(stop)
+
+    assert waits == [2 * agent.settings.poll_seconds, agent.settings.poll_seconds]
+    ranges = [r.headers["Range"] for r in registry.calls if "Range" in r.headers]
+    assert ranges == [f"bytes={2 * CHUNK}-", "bytes=0-0"]
+    assert registry.report["current_digest"] == f"sha256:{candidate}"
+    assert registry.report["previous_digest"] == f"sha256:{baseline}"
+    assert agent.failures["download"] == 1
+    assert not part.exists()
+
+
 @pytest.mark.parametrize("response", ["full", "offset", "etag", "416"])
 def test_resume_handles_full_or_invalid_range(
     tmp_path: Path, registry: Registry, response: str
